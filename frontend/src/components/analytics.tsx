@@ -13,6 +13,16 @@ import {
   CartesianGrid,
 } from "recharts";
 
+import {
+  BriefcaseBusiness,
+  Activity,
+  CalendarCheck,
+  Trophy,
+  XCircle,
+  ChartNoAxesCombined,
+  PieChartIcon
+} from "lucide-react";
+
 type Application = {
   id: number;
   company: string;
@@ -25,13 +35,7 @@ type AnalyticsProps = {
   applications: Application[];
 };
 
-const COLORS = [
-  "#64748b",
-  "#3b82f6",
-  "#f59e0b",
-  "#22c55e",
-  "#ef4444",
-];
+
 
 function Analytics({ applications }: AnalyticsProps) {
 
@@ -70,6 +74,7 @@ const rejectionRate =
     : "0.0";
 
   const statuses = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
+  const COLORS = ["#94a3b8", "#3b82f6", "#f59e0b", "#22c55e", "#ef4444"];
 
   const chartData = statuses.map((status) => ({
     name: status,
@@ -113,11 +118,41 @@ monthlyData.sort((a, b) => a.key.localeCompare(b.key));
 
 
 const stats = [
-  { title: "Total Applications", value: totalApplications },
-  { title: "Active Applications", value: activeCount },
-  { title: "Interview Rate", value: `${interviewRate}%` },
-  { title: "Offer Rate", value: `${offerRate}%` },
-  { title: "Rejection Rate", value: `${rejectionRate}%` },
+  {
+    title: "Total Applications",
+    value: totalApplications,
+    icon: BriefcaseBusiness,
+    color: "text-blue-600",
+    background: "bg-blue-50 dark:bg-blue-900/30",
+  },
+  {
+    title: "Active Applications",
+    value: activeCount,
+    icon: Activity,
+    color: "text-indigo-600",
+    background: "bg-indigo-50 dark:bg-indigo-900/30",
+  },
+  {
+    title: "Interview Rate",
+    value: `${interviewRate}%`,
+    icon: CalendarCheck,
+    color: "text-amber-600",
+    background: "bg-amber-50 dark:bg-amber-900/30",
+  },
+  {
+    title: "Offer Rate",
+    value: `${offerRate}%`,
+    icon: Trophy,
+    color: "text-green-600",
+    background: "bg-green-50 dark:bg-green-900/30",
+  },
+  {
+    title: "Rejection Rate",
+    value: `${rejectionRate}%`,
+    icon: XCircle,
+    color: "text-rose-600",
+    background: "bg-rose-50 dark:bg-rose-900/30",
+  },
 ];
 
   return (
@@ -132,23 +167,38 @@ const stats = [
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {stats.map((stat) => (
-          <div
-            key={stat.title}
-            className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
-          >
-            <p className="text-sm text-gray-500 dark:text-gray-400">{stat.title}</p>
-            <h3 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
-              {stat.value}
-            </h3>
-          </div>
-        ))}
-      </div>
+          {stats.map((stat) => (
+            <div
+              key={stat.title}
+              className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800"
+            >
+              <div className="mb-5 flex items-center justify-between">
+                <div className={`rounded-lg p-3 ${stat.background}`}>
+                  <stat.icon className={`h-6 w-6 ${stat.color}`} />
+                </div>
+
+                <span className={`text-3xl font-bold ${stat.color}`}>
+                  {stat.value}
+                </span>
+              </div>
+
+              <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+                {stat.title}
+              </p>
+            </div>
+          ))}
+        </div>
 
       <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
-          Applications by Status
-        </h3>
+        <div className="mb-5 flex items-center gap-3">
+          <div className="rounded-lg bg-blue-50 p-2 dark:bg-blue-900/30">
+            <PieChartIcon className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+          </div>
+
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            Applications by Status
+          </h3>
+        </div>
 
         {totalApplications === 0 ? (
           <p className="py-12 text-center text-gray-500 dark:text-gray-400">
@@ -193,9 +243,15 @@ const stats = [
         )}
       </div>
               <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
-            Application Trends
-          </h3>
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="rounded-lg bg-indigo-50 p-2 dark:bg-indigo-900/30">
+                    <ChartNoAxesCombined className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    Application Trends
+                  </h3>
+                </div>
 
           {monthlyData.length === 0 ? (
             <p className="py-12 text-center text-gray-500 dark:text-gray-400">

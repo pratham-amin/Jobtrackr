@@ -4,6 +4,7 @@ import JobCard from "../components/JobCard";
 import AddApplication from "../components/AddApplication";
 import Analytics from "../components/analytics";
 import {exportApplications} from "../utils/exportApplications";
+import {Briefcase, Send, Calendar, Trophy,SearchX,RefreshCw,PlusCircle,ClockAlert,Search} from "lucide-react";
 import { Link } from "react-router-dom";
 const API_URL = "http://localhost:5000";
 
@@ -215,31 +216,35 @@ async function confirmDelete() {
   ).length;
 
   const stats = [
-    {
-      title: "Total Applications",
-      value: totalApplications,
-      color: "text-blue-600",
-      background: "bg-blue-50",
-    },
-    {
-      title: "Applied",
-      value: applied,
-      color: "text-slate-700",
-      background: "bg-slate-100",
-    },
-    {
-      title: "Interviews",
-      value: interviews,
-      color: "text-amber-600",
-      background: "bg-amber-50",
-    },
-    {
-      title: "Offers",
-      value: offers,
-      color: "text-green-600",
-      background: "bg-green-50",
-    },
-  ];
+  {
+    title: "Total Applications",
+    value: totalApplications,
+    color: "text-blue-600",
+    background: "bg-blue-50",
+    icon: Briefcase,
+  },
+  {
+    title: "Applied",
+    value: applied,
+    color: "text-slate-400",
+    background: "bg-slate-100",
+    icon: Send,
+  },
+  {
+    title: "Interviews",
+    value: interviews,
+    color: "text-amber-600",
+    background: "bg-amber-50",
+    icon: Calendar,
+  },
+  {
+    title: "Offers",
+    value: offers,
+    color: "text-green-600",
+    background: "bg-green-50",
+    icon: Trophy,
+  },
+];
 
   const filteredJobs = jobs
   .filter((job) => {
@@ -300,7 +305,7 @@ async function confirmDelete() {
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="mb-2 text-3xl font-bold text-slate-900 dark:text-white">
-              My Dashboard
+              Dashboard
             </h2>
             <p className="text-slate-500 dark:text-slate-400">
               Track your job applications and career progress.
@@ -345,19 +350,23 @@ async function confirmDelete() {
         
         <div className="mb-6 flex w-full flex-col gap-4 sm:flex-row sm:items-center">
           {/* Search */}
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search company or job role..."
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder-slate-400"
-          />
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search company or job role..."
+              className="w-full rounded-lg border border-slate-300 bg-white py-3 pl-12 pr-4 text-slate-900 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder-slate-400 dark:focus:ring-blue-900/40"
+            />
+          </div>
 
           {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="min-w-0 flex-1 cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-all hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-blue-700 dark:focus:ring-blue-900/40"
           >
             <option value="All">All Applications</option>
             <option value="Applied">Applied</option>
@@ -370,7 +379,7 @@ async function confirmDelete() {
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="min-w-0 flex-1 cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition-all hover:border-blue-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-blue-700 dark:focus:ring-blue-900/40"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -379,24 +388,24 @@ async function confirmDelete() {
         
 
         {statusFilter !== "All" && (
-            <div className="mb-6 flex items-center gap-2">
-              <span className="text-sm text-slate-600 dark:text-slate-300">
-                Showing applications with status:
-              </span>
+        <div className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-blue-100 bg-blue-50/60 px-4 py-3 dark:border-blue-900/50 dark:bg-blue-950/20">
+          <span className="text-sm text-slate-600 dark:text-slate-300">
+            Filtering by status:
+          </span>
 
-              <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
-                {statusFilter}
-              </span>
+          <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">
+            {statusFilter}
+          </span>
 
-              <button
-                type="button"
-                onClick={() => setStatusFilter("All")}
-                className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-              >
-                Clear
-              </button>
-            </div>
-          )}
+          <button
+            type="button"
+            onClick={() => setStatusFilter("All")}
+            className="ml-auto text-sm font-semibold text-blue-600 transition hover:text-blue-800 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+          >
+            Clear filter
+          </button>
+        </div>
+      )}
 
           {/* Applications */}
             <section className="mb-8">
@@ -417,26 +426,37 @@ async function confirmDelete() {
               </div>
 
               {loading ? (
-                <div className="py-10 text-center text-slate-500">
-                  Loading your applications...
-                </div>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                    {[1, 2, 3, 4, 5, 6].map((item) => (
+                      <div
+                        key={item}
+                        className="animate-pulse rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+                      >
+                        <div className="mb-4 h-5 w-2/3 rounded bg-slate-200 dark:bg-slate-700" />
+                        <div className="mb-3 h-4 w-1/2 rounded bg-slate-200 dark:bg-slate-700" />
+                        <div className="mb-6 h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-700" />
+                        <div className="h-9 w-28 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                      </div>
+                    ))}
+                  </div>
               ) : filteredJobs.length > 0 ? (
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {filteredJobs.map((job) => (
-                    <JobCard
-                      key={job.id}
-                      {...job}
-                      application_date={job.application_date ?? null}
-                      job_url={job.job_url ?? null}
-                      description={job.description ?? null}
-                      notes={job.notes ?? null}
-                      onUpdate={handleUpdate}
-                      onDelete={handleDelete}
-                    />
+                    <div key={job.id} className="card-animate">
+                      <JobCard
+                        {...job}
+                        application_date={job.application_date ?? null}
+                        job_url={job.job_url ?? null}
+                        description={job.description ?? null}
+                        notes={job.notes ?? null}
+                        onUpdate={handleUpdate}
+                        onDelete={handleDelete}
+                      />
+                    </div>
                   ))}
                 </div>
               ) : jobs.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
+                <div className="card-animate flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-900">
                   <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -471,18 +491,27 @@ async function confirmDelete() {
                   </button>
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-900">
-                  <h4 className="text-lg font-semibold">No matching applications</h4>
-                  <p className="mt-2 text-slate-500 dark:text-slate-400">
-                    Try changing your search or status filter.
+                <div className="card-animate flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-slate-900">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+                    <SearchX className="h-7 w-7 text-slate-500 dark:text-slate-400" />
+                  </div>
+
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                    No matching applications
+                  </h4>
+
+                  <p className="mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
+                    We couldn't find any applications matching your current search or filter.
+                    Try adjusting your search criteria.
                   </p>
+
                   <button
                     type="button"
                     onClick={() => {
                       setSearchTerm("");
                       setStatusFilter("All");
                     }}
-                    className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                    className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                   >
                     Clear Filters
                   </button>
@@ -532,13 +561,17 @@ async function confirmDelete() {
 
                       setStatusFilter(filterMap[stat.title] || "All");
                     }}
-                    className="w-full rounded-xl border border-slate-200 bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 text-black dark:text-amber-50"
+                    className="group w-full rounded-xl border border-slate-200 bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-700 dark:focus:ring-offset-slate-950"
                   >
-                    <div className={`mb-4 inline-flex rounded-lg p-3 ${stat.background}`}>
-                    <span className={`text-2xl font-bold ${stat.color}`}>
-                      {stat.value}
-                    </span>
-                  </div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <div className={`inline-flex rounded-lg p-3 ${stat.background}`}>
+                        <stat.icon className={`h-6 w-6 ${stat.color}`} />
+                      </div>
+
+                      <span className={`text-3xl font-bold ${stat.color}`}>
+                        {stat.value}
+                      </span>
+                    </div>
 
                   <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
                     {stat.title}
@@ -557,7 +590,7 @@ async function confirmDelete() {
                     Recent Activity
                   </h3>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Your five most recently updated applications.
+                    Your most recent applications.
                   </p>
                 </div>
 
@@ -567,27 +600,58 @@ async function confirmDelete() {
                   </p>
                 ) : (
                   <div className="space-y-4">
-                    {recentActivity.map((job) => (
-                      <div
-                        key={job.id}
-                        className="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 last:border-0 last:pb-0 dark:border-slate-800 sm:flex-row sm:items-center"
-                      >
-                        <div>
-                          <p className="font-semibold text-slate-900 dark:text-white">
-                            {job.company}
-                          </p>
-                          <p className="text-sm text-slate-500 dark:text-slate-400">
-                            {job.role} · {job.status}
-                          </p>
-                        </div>
+                    {recentActivity.map((job) => {
+                        const createdDate = job.created_at
+                          ? new Date(job.created_at)
+                          : null;
 
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {job.updated_at
-                            ? `Updated ${new Date(job.updated_at).toLocaleDateString()}`
-                            : `Added ${new Date(job.created_at || "").toLocaleDateString()}`}
-                        </p>
-                      </div>
-                    ))}
+                        const updatedDate = job.updated_at
+                          ? new Date(job.updated_at)
+                          : null;
+
+                        const wasUpdated =
+                          updatedDate !== null &&
+                          createdDate !== null &&
+                          !isNaN(updatedDate.getTime()) &&
+                          !isNaN(createdDate.getTime()) &&
+                          updatedDate.getTime() - createdDate.getTime() > 1000;
+
+                        const displayDate = wasUpdated ? updatedDate : createdDate;
+
+                        const ActivityIcon = wasUpdated ? RefreshCw : PlusCircle;
+
+                        const iconStyle = wasUpdated
+                          ? "bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400"
+                          : "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400";
+
+                        return (
+                          <div
+                            key={job.id}
+                            className="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 last:border-0 last:pb-0 dark:border-slate-800 sm:flex-row sm:items-center"
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${iconStyle}`}>
+                                <ActivityIcon className="h-5 w-5" />
+                              </div>
+
+                              <div>
+                                <p className="font-semibold text-slate-900 dark:text-white">
+                                  {job.company}
+                                </p>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">
+                                  {job.role} · {job.status}
+                                </p>
+                              </div>
+                            </div>
+
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                              {displayDate && !isNaN(displayDate.getTime())
+                                ? `${wasUpdated ? "Updated" : "Added"} ${displayDate.toLocaleDateString()}`
+                                : "Date unavailable"}
+                            </p>
+                          </div>
+                        );
+                      })}
                   </div>
                 )}
               </section>
@@ -603,6 +667,7 @@ async function confirmDelete() {
           <AddApplication
             onApplicationAdded={() => {
               fetchApplications();
+              fetchDueFollowUps();
               setSuccessMessage("Application added successfully!");
             }}
             onClose={() => setShowAddForm(false)}
@@ -629,9 +694,18 @@ async function confirmDelete() {
               </div>
 
               {followUpsLoading ? (
-                <p className="py-6 text-center text-slate-500">
-                  Loading follow-ups...
-                </p>
+                <div className="animate-pulse space-y-3">
+                    {[1, 2].map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-lg border border-slate-200 p-4 dark:border-slate-700"
+                      >
+                        <div className="mb-3 h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-700" />
+                        <div className="mb-3 h-3 w-1/2 rounded bg-slate-200 dark:bg-slate-700" />
+                        <div className="h-8 w-28 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                      </div>
+                    ))}
+                  </div>
               ) : dueFollowUps.length === 0 ? (
                 <div className="rounded-lg bg-slate-50 px-4 py-8 text-center dark:bg-slate-800">
                   <p className="font-medium text-slate-700 dark:text-slate-200">
@@ -646,24 +720,31 @@ async function confirmDelete() {
                   {dueFollowUps.map((job) => (
                     <div
                       key={job.id}
-                      className="flex flex-col gap-4 rounded-lg border border-slate-200 p-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between"
+                      className="card-animate flex flex-col gap-4 rounded-xl border border-amber-200 bg-amber-50/40 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-amber-900/60 dark:bg-amber-950/10 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div>
-                        <h4 className="font-semibold text-slate-900 dark:text-white">
-                          {job.company}
-                        </h4>
+                        <div className="flex items-center gap-2">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-100 dark:bg-amber-900/40">
+                            <ClockAlert className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                          </div>
+
+                          <h4 className="font-semibold text-slate-900 dark:text-white">
+                            {job.company}
+                          </h4>
+                        </div>
                         <p className="text-sm text-slate-600 dark:text-slate-300">
                           {job.role}
                         </p>
-                        <p className="mt-1 text-sm text-amber-600 dark:text-amber-400 ">
-                          Follow-up date: {job.follow_up_date}
+                        <p className="mt-2 inline-flex items-center rounded-md bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+                          <ClockAlert className="mr-2 h-4 w-4" />
+                          Follow-up due: {job.follow_up_date}
                         </p>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => handleMarkFollowUpSent(job.id)}
-                        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                        className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
                       >
                         Mark as Sent
                       </button>

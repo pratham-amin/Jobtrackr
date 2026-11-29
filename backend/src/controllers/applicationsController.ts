@@ -67,15 +67,8 @@ id,
   status,
   TO_CHAR(application_date, 'YYYY-MM-DD') AS application_date,
 
-TO_CHAR(
-  (created_at AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne',
-  'DD-MM-YYYY HH12:MI AM'
-) AS created_at,
-
-TO_CHAR(
-  (updated_at AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne',
-  'DD-MM-YYYY HH12:MI AM'
-) AS updated_at,
+  created_at,
+  updated_at,
   job_url,
   description,
   notes,

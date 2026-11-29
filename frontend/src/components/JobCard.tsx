@@ -224,7 +224,7 @@ const [editNotes, setEditNotes] = useState(notes || "");
           <div className="mt-1 flex gap-3">
             <Link
           to={`/applications/${id}`}
-          className="flex-1 rounded-lg border border-slate-200 bg-slate-400 px-4 py-4 text-center text-sm mt-4 font-semibold text-slate-900 transition hover:border-slate-600 hover:bg-slate-700 hover:text-white"
+          className="mt-4 flex-1 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-center text-sm font-semibold text-blue-700 transition duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300 dark:hover:bg-blue-700 dark:hover:text-white"
           >
           View Details
            </Link>
