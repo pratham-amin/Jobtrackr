@@ -30,24 +30,52 @@ type SampleApplication = {
 const features: Feature[] = [
   {
     number: "01",
-    icon: "◎",
-    title: "Stay organised",
+    icon: "✦",
+    title: "AI Resume Analyzer",
     description:
-      "Keep company names, job roles, application dates, and important details in one place.",
+      "Analyse your resume against job descriptions, understand your match score, and identify areas that need improvement.",
   },
   {
     number: "02",
-    icon: "↗",
-    title: "Track every stage",
+    icon: "✎",
+    title: "AI Resume Optimizer",
     description:
-      "See where each opportunity stands, from your first application to an interview or offer.",
+      "Improve your resume with tailored suggestions and create a stronger version aligned with your target role.",
   },
   {
     number: "03",
-    icon: "▥",
-    title: "Understand your progress",
+    icon: "⌘",
+    title: "Career Development Planner",
     description:
-      "Get a clearer picture of your job search and make more informed decisions.",
+      "Discover skill gaps, identify areas to improve, and build a roadmap towards your career goals.",
+  },
+  {
+    number: "04",
+    icon: "◎",
+    title: "Interview Preparation",
+    description:
+      "Prepare with AI-generated interview questions, practical tips, and interactive mock interviews.",
+  },
+  {
+    number: "05",
+    icon: "▤",
+    title: "AI Cover Letter Generator",
+    description:
+      "Generate tailored cover letters that connect your experience and skills with the job you're applying for.",
+  },
+  {
+    number: "06",
+    icon: "↗",
+    title: "Smart Application Tracking",
+    description:
+      "Organise applications, monitor progress, manage follow-up reminders, and keep your job search on track.",
+  },
+  {
+    number: "07",
+    icon: "✉",
+    title: "AI Follow-up Email Assistant",
+    description:
+      "Create professional follow-up emails with different tones and keep track of your generated email history.",
   },
 ];
 
@@ -344,15 +372,16 @@ export default function Home() {
               </div>
 
               <h1 className="mb-6 text-4xl font-bold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl dark:text-white">
-                Your next opportunity.
+                Your career journey.
                 <span className="mt-2 block text-blue-600">
-                  All in one place.
+                  Powered by AI.
                 </span>
               </h1>
 
               <p className="mb-8 max-w-xl text-base leading-8 text-slate-600 sm:text-lg dark:text-slate-400">
-                Job hunting is a journey. Keep every application organised,
-                stay on top of interviews, and move forward with confidence.
+                Track every job application, optimise your resume, prepare for
+                interviews, and discover your next career move with intelligent
+                AI-powered tools — all in one place.
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -387,19 +416,22 @@ export default function Home() {
         <section id="features" className="border-t border-slate-100 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900 ">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-blue-600 ">
-                Everything in one place
-              </p>
-              <h2 className="mb-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-                Less searching. More progressing.
-              </h2>
-              <p className="mb-0 text-base leading-7 text-slate-600 dark:text-slate-400">
-                Spend less time managing spreadsheets and more time preparing
-                for the opportunities that matter.
-              </p>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-blue-600">
+                  Your complete career toolkit
+                </p>
+
+                <h2 className="mb-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                  Everything you need to move your career forward.
+                </h2>
+
+                <p className="mb-0 text-base leading-7 text-slate-600 dark:text-slate-400">
+                  From building a stronger resume to preparing for interviews,
+                  JobTrackr brings intelligent career tools and application
+                  management together in one workspace.
+                </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
                 <article key={feature.number} className="group rounded-2xl border border-slate-200/80 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/4 sm:p-8  dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:shadow-slate-950/20">
                   <div className="mb-7 flex items-center justify-between">
@@ -427,17 +459,35 @@ export default function Home() {
                 Every opportunity deserves attention. Keep the details
                 together so you can focus on your next step.
               </p>
-              <a href="/dashboard" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
-                Start organising your search <ArrowIcon />
-              </a>
+              <Link
+                    to={user ? "/dashboard" : "/register"}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+                  >
+                    Start organising your search <ArrowIcon />
+                  </Link>
             </div>
 
             <div className="space-y-4">
               {[
-                { step: "01", title: "Add an application", description: "Record the company, role, and details when you apply." },
-                { step: "02", title: "Update your progress", description: "Keep your application status current as things change." },
-                { step: "03", title: "Stay ready for what's next", description: "Use your overview to keep track of active opportunities." },
-              ].map((item) => (
+                  {
+                    step: "01",
+                    title: "Build a stronger profile",
+                    description:
+                      "Analyse and optimise your resume, identify skill gaps, and generate tailored cover letters with AI.",
+                  },
+                  {
+                    step: "02",
+                    title: "Track every opportunity",
+                    description:
+                      "Manage job applications, monitor progress, organise interviews, and stay on top of follow-up reminders.",
+                  },
+                  {
+                    step: "03",
+                    title: "Prepare for your next move",
+                    description:
+                      "Practise mock interviews, explore career development plans, and create professional follow-up emails.",
+                  },
+                ].map((item) => (
                 <div key={item.step} className="flex gap-4 rounded-2xl border border-slate-200 p-5 transition hover:border-blue-200 hover:bg-blue-50/30 sm:p-6 dark:border-slate-700 dark:hover:border-blue-500 dark:hover:bg-blue-950/20 dark:bg-slate-900">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700">{item.step}</span>
                   <div>
@@ -459,9 +509,12 @@ export default function Home() {
             <p className="mx-auto mb-8 max-w-xl leading-7 text-slate-300">
               Bring your applications together and make your next career move with clarity.
             </p>
-            <a href="/dashboard" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-50 dark:hover:bg-blue-200">
-              Go to JobTrackr <ArrowIcon />
-            </a>
+            <Link
+                to={user ? "/dashboard" : "/register"}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-50 dark:hover:bg-blue-200"
+              >
+                {user ? "Go to Dashboard" : "Get Started"} <ArrowIcon />
+              </Link>
           </div>
         </section>
       </main>

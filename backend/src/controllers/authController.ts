@@ -14,9 +14,10 @@ const COOKIE_NAME = 'jobtrackr_token';
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: process.env.NODE_ENV === 'production' ? 'none' as const : 'lax' as const,
+  sameSite: process.env.NODE_ENV === 'production'
+    ? 'none' as const
+    : 'lax' as const,
   path: '/',
-  maxAge: 60 * 60 * 1000,
 };
 
 // Register user
@@ -373,7 +374,7 @@ export async function loginUser(
   req: Request,
   res: Response
 ): Promise<void> {
-  const { email, password } = req.body;
+  const { email, password,rememberMe } = req.body;
 
   if (
   typeof email !== 'string' ||
@@ -436,16 +437,26 @@ export async function loginUser(
       return;
     }
 
-    const token = jwt.sign(
-      { id: user.id },
-      secret,
-      {
-        expiresIn: '1h',
-        algorithm: 'HS256',
-        issuer: 'jobtrackr-api',
-        audience: 'jobtrackr-client',
-      }
-    );
+    const remember = rememberMe === true;
+      const expiresIn = remember ? '24h' : '1h';
+
+      const token = jwt.sign(
+        { id: user.id },
+        secret,
+        {
+          expiresIn,
+          algorithm: 'HS256',
+          issuer: 'jobtrackr-api',
+          audience: 'jobtrackr-client',
+        }
+      );
+
+      res.cookie(COOKIE_NAME, token, {
+        ...cookieOptions,
+        ...(remember
+          ? { maxAge: 24 * 60 * 60 * 1000 }
+          : {}),
+      });
 
     res.cookie(COOKIE_NAME, token, cookieOptions);
 
