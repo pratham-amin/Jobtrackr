@@ -14,7 +14,7 @@ const COOKIE_NAME = 'jobtrackr_token';
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax' as const,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' as const : 'lax' as const,
   path: '/',
   maxAge: 60 * 60 * 1000,
 };
@@ -77,7 +77,7 @@ if (!passwordPattern.test(password)) {
 
 // PLACE THE DATABASE REGISTRATION LOGIC HERE
 try {
-  const hashedPassword = await bcrypt.hash(password, 10);
+  const hashedPassword = await bcrypt.hash(password, 12);
 
   // Create the user as unverified
   const result = await pool.query(
@@ -94,7 +94,7 @@ try {
   const otp = randomInt(100000, 1000000).toString();
 
   // Hash the OTP before storing it
-  const otpHash = await bcrypt.hash(otp, 10);
+  const otpHash = await bcrypt.hash(otp, 12);
 
   // Store OTP with five-minute expiry
   await pool.query(
@@ -258,7 +258,12 @@ export async function verifyOtp(
     const token = jwt.sign(
       { id: verification.id },
       secret,
-      { expiresIn: '1h' }
+      {
+        expiresIn: '1h',
+        algorithm: 'HS256',
+        issuer: 'jobtrackr-api',
+        audience: 'jobtrackr-client',
+      }
     );
 
     res.cookie(COOKIE_NAME, token, cookieOptions);
@@ -371,9 +376,12 @@ export async function loginUser(
   const { email, password } = req.body;
 
   if (
-    typeof email !== 'string' ||
-    typeof password !== 'string'
-  ) {
+  typeof email !== 'string' ||
+  typeof password !== 'string' ||
+  !email.trim() ||
+  email.trim().length > 254 ||
+  password.length > 64
+) {
     res.status(400).json({
       error: 'Email and password are required.',
     });
@@ -431,7 +439,12 @@ export async function loginUser(
     const token = jwt.sign(
       { id: user.id },
       secret,
-      { expiresIn: '1h' }
+      {
+        expiresIn: '1h',
+        algorithm: 'HS256',
+        issuer: 'jobtrackr-api',
+        audience: 'jobtrackr-client',
+      }
     );
 
     res.cookie(COOKIE_NAME, token, cookieOptions);
@@ -462,11 +475,11 @@ export function logoutUser(
   res: Response
 ): void {
   res.clearCookie(COOKIE_NAME, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-  });
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  path: '/',
+});
 
   res.json({ message: 'Logged out successfully.' });
 }
@@ -492,11 +505,15 @@ export function authMiddleware(
   }
 
   try {
-    const decoded = jwt.verify(token, secret) as JwtPayload | string;
+    const decoded = jwt.verify(token, secret, {
+      algorithms: ['HS256'],
+      issuer: 'jobtrackr-api',
+      audience: 'jobtrackr-client',
+    }) as JwtPayload | string;
 
-    if (
+        if (
       typeof decoded === 'string' ||
-      decoded.id === undefined
+      typeof decoded.id !== 'number'
     ) {
       res.status(401).json({ error: 'Invalid token.' });
       return;
