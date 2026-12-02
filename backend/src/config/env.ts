@@ -1,13 +1,17 @@
-import dotenv from 'dotenv';
+
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+if (!process.env.VERCEL) {
+  const dotenv = await import('dotenv');
 
-dotenv.config({
-  path: path.resolve(__dirname, '../../.env')
-});
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+
+  dotenv.config({
+    path: path.resolve(__dirname, '../../.env')
+  });
+}
 
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   throw new Error(
