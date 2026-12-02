@@ -27,7 +27,7 @@ export async function registerUser(
 ): Promise<void> {
   const { name, email, password } = req.body;
 
-  const namePattern = /^[A-Za-z]+([ '-][A-Za-z]+)*$/;
+  const namePattern = /^[A-Za-z](?:[A-Za-z]|[ '-](?=[A-Za-z]))*$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 const passwordPattern =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,64}$/;
