@@ -8,6 +8,7 @@ import {
   Paragraph,
   TextRun,
 } from "docx";
+import API_URL from '../config/api';
 
 interface ResumeAnalysis {
   overallScore: number;
@@ -105,7 +106,7 @@ function ResumeAnalyzer() {
       formData.append("resume", resume);
 
       const response = await fetch(
-        "http://localhost:5000/ai/resume/analyze",
+        `${API_URL}/ai/resume/analyze`,
         {
           method: "POST",
           credentials: "include",
@@ -159,7 +160,7 @@ const handleJobMatch = async () => {
     formData.append("jobDescription", jobDescription);
 
     const response = await fetch(
-      "http://localhost:5000/ai/resume/match-job",
+      `${API_URL}/ai/resume/match-job`,
       {
         method: "POST",
         credentials: "include",
@@ -228,7 +229,7 @@ const handleOptimize = async () => {
     formData.append("matchResult", JSON.stringify(matchResult));
 
     const response = await fetch(
-      "http://localhost:5000/ai/resume/optimize",
+      `${API_URL}/ai/resume/optimize`,
       {
         method: "POST",
         credentials: "include",
@@ -294,7 +295,7 @@ const handleGenerateFinalResume = async () => {
     formData.append("matchResult", JSON.stringify(matchResult));
 
     const response = await fetch(
-      "http://localhost:5000/ai/resume/finalize",
+      `${API_URL}/ai/resume/finalize`,
       {
         method: "POST",
         credentials: "include",

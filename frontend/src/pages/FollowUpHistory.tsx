@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+import API_URL from '../config/api';
 
 interface FollowUpEmail {
   id: number;
@@ -32,7 +33,7 @@ export default function FollowUpHistory() {
     const fetchHistory = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/follow-up/history",
+          `${API_URL}/follow-up/history`,
           { credentials: "include" }
         );
 

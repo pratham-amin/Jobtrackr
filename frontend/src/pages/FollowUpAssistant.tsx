@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import API_URL from '../config/api';
 
 interface FollowUpEmail {
   subject: string;
@@ -89,7 +90,7 @@ export default function FollowUpAssistant() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/follow-up/generate",
+        `${API_URL}/follow-up/generate`,
         {
           method: "POST",
           headers: {
@@ -141,7 +142,7 @@ const handleSend = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/follow-up/send",
+      `${API_URL}/follow-up/send`,
       {
         method: "POST",
         headers: {

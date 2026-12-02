@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {useRef} from "react";
 
+import API_URL from '../config/api';
 
 type FollowUp = {
   id: number;
@@ -68,7 +69,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/applications/follow-ups/due",
+        `${API_URL}/applications/follow-ups/due`,
         { credentials: "include" }
       );
 

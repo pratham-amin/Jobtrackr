@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import API_URL from '../config/api';
 
 interface InterviewQuestion {
   question: string;
@@ -60,7 +61,7 @@ const InterviewPreparation: React.FC = () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/interview/generate",
+      `${API_URL}/interview/generate`,
       {
         method: "POST",
         headers: {
@@ -126,7 +127,7 @@ const handleSubmitMockAnswer = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/mock-interview/evaluate",
+      `${API_URL}/mock-interview/evaluate`,
       {
         method: "POST",
         headers: {

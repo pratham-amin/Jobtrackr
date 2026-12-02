@@ -1,0 +1,33 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite"
+    },
+    "backend": {
+      "root": "backend/",
+      "framework": "express",
+      "entrypoint": "src/server.ts"
+    }
+  },
+  "rewrites": [
+    { "source": "/auth", "destination": { "service": "backend" } },
+    { "source": "/auth/(.*)", "destination": { "service": "backend" } },
+    { "source": "/applications", "destination": { "service": "backend" } },
+    { "source": "/applications/(.*)", "destination": { "service": "backend" } },
+    { "source": "/ai", "destination": { "service": "backend" } },
+    { "source": "/ai/(.*)", "destination": { "service": "backend" } },
+    { "source": "/career", "destination": { "service": "backend" } },
+    { "source": "/career/(.*)", "destination": { "service": "backend" } },
+    { "source": "/interview", "destination": { "service": "backend" } },
+    { "source": "/interview/(.*)", "destination": { "service": "backend" } },
+    { "source": "/mock-interview", "destination": { "service": "backend" } },
+    { "source": "/mock-interview/(.*)", "destination": { "service": "backend" } },
+    { "source": "/follow-Up", "destination": { "service": "backend" } },
+    { "source": "/follow-Up/(.*)", "destination": { "service": "backend" } },
+    { "source": "/test", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

@@ -5,7 +5,7 @@ import { exportApplications } from '../utils/exportApplications';
 
 import { Settings, X, Bell, LogOut, Download} from "lucide-react";
 
-const API_URL = 'http://localhost:5000';
+import API_URL from '../config/api';
 
 type Application = {
   id: number;

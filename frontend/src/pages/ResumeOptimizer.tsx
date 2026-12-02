@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import API_URL from '../config/api';
 
 interface ResumeSuggestion {
   section: string;
@@ -44,7 +45,7 @@ function ResumeOptimizer() {
       formData.append("resume", resume);
 
       const response = await fetch(
-        "http://localhost:5000/ai/resume/optimize",
+        `${API_URL}/ai/resume/optimize`,
         {
           method: "POST",
           credentials: "include",

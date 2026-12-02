@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { jsPDF } from "jspdf";
+import API_URL from '../config/api';
 
 
 interface CoverLetterResponse {
@@ -33,7 +34,7 @@ export default function CoverLetter() {
   useEffect(() => {
     async function loadProfile() {
       try {
-        const response = await fetch("http://localhost:5000/auth/me", {
+        const response = await fetch(`${API_URL}/auth/me`, {
           credentials: "include",
         });
 
@@ -161,7 +162,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/ai/cover-letter/history",
+        `${API_URL}/ai/cover-letter/history`,
         {
           credentials: "include",
         }
@@ -192,7 +193,7 @@ useEffect(() => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/ai/cover-letter/history/${id}`,
+      `${API_URL}/ai/cover-letter/history/${id}`,
       {
         method: "DELETE",
         credentials: "include",
@@ -231,7 +232,7 @@ const handleSaveHistoryChanges = async () => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/ai/cover-letter/history/${selectedHistoryLetter.id}`,
+      `${API_URL}/ai/cover-letter/history/${selectedHistoryLetter.id}`,
       {
         method: "PUT",
         headers: {
@@ -282,7 +283,7 @@ const handleSaveHistoryChanges = async () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/ai/cover-letter",
+        `${API_URL}/ai/cover-letter`,
         {
           method: "POST",
           headers: {
@@ -305,7 +306,7 @@ const handleSaveHistoryChanges = async () => {
       setSelectedHistoryLetter(null);
       if (showHistory) {
         const historyResponse = await fetch(
-          "http://localhost:5000/ai/cover-letter/history",
+          `${API_URL}/ai/cover-letter/history`,
           {
             credentials: "include",
           }

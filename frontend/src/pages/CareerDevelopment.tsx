@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
+import API_URL from '../config/api';
+
 interface CareerPhase {
   phase: string;
   duration: string;
@@ -41,7 +43,7 @@ const CareerDevelopment: React.FC = () => {
     const token = localStorage.getItem("token");
 
     const response = await fetch(
-      "http://localhost:5000/career/roadmap",
+      `${API_URL}/career/roadmap`,
       {
         method: "POST",
         headers: {

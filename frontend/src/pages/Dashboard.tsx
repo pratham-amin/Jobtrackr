@@ -6,7 +6,7 @@ import Analytics from "../components/analytics";
 import {exportApplications} from "../utils/exportApplications";
 import {Briefcase, Send, Calendar, Trophy,SearchX,RefreshCw,PlusCircle,ClockAlert,Search} from "lucide-react";
 import { Link } from "react-router-dom";
-const API_URL = "http://localhost:5000";
+import API_URL from '../config/api';
 
 type Job = {
   id: number;
