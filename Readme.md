@@ -1,1 +1,1 @@
-JobTrackr-AI assistant and Career builder
+JobTrackr-AI assistant and Career builder and Tracker
