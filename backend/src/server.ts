@@ -128,26 +128,31 @@ app.use((
   });
 });
 
-const PORT = process.env.PORT || 5000;
+export default app;
 
-const server = app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+// Start a local server only during local development
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
 
-const shutdown = async () => {
-  console.log('Shutting down server...');
-
-  server.close(async () => {
-    try {
-      await pool.end();
-      console.log('Database connections closed.');
-      process.exit(0);
-    } catch (error) {
-      console.error('Error closing database connections:', error);
-      process.exit(1);
-    }
+  const server = app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
   });
-};
 
-process.on('SIGTERM', shutdown);
-process.on('SIGINT', shutdown);
+  const shutdown = async () => {
+    console.log('Shutting down server...');
+
+    server.close(async () => {
+      try {
+        await pool.end();
+        console.log('Database connections closed.');
+        process.exit(0);
+      } catch (error) {
+        console.error('Error closing database connections:', error);
+        process.exit(1);
+      }
+    });
+  };
+
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
+}
