@@ -928,9 +928,8 @@ Use exactly this structure:
   }
 
   const cleanedOutput = output
-    .replace(/^```(?:json)?\\s*/i, '')
-    .replace(/\\s*```$/, '')
-    .trim();
+  .replace(/^```(?:json)?[ \t\r\n]*/, '')
+  .replace(/[ \t\r\n]*```$/, '');
 
   let result: FollowUpEmailResult;
 
