@@ -14,12 +14,14 @@ export async function sendVerificationEmail(
   }
 
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: gmailUser,
-      pass: appPassword.replace(/\s/g, ''),
-    },
-  });
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_APP_PASSWORD,
+  },
+});
 
   await transporter.sendMail({
     from: `"JobTrackr" <${fromEmail}>`,

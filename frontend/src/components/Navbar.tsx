@@ -36,11 +36,11 @@ export default function Navbar() {
   }
 }, [location]);
 
-  useEffect(() => {
-  fetchNotifications();
+ useEffect(() => {
+  void fetchNotifications();
 
   const interval = window.setInterval(() => {
-    fetchNotifications();
+    void fetchNotifications();
   }, 60000);
 
   return () => window.clearInterval(interval);
