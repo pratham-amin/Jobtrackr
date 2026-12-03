@@ -142,7 +142,7 @@ const handleSend = async () => {
 
   try {
     const response = await fetch(
-      `${API_URL}/follow-up/send`,
+      `${API_URL}/follow-Up/send`,
       {
         method: "POST",
         headers: {
