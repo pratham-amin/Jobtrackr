@@ -36,15 +36,41 @@ export default function Navbar() {
   }
 }, [location]);
 
- useEffect(() => {
+useEffect(() => {
   void fetchNotifications();
 
   const interval = window.setInterval(() => {
     void fetchNotifications();
   }, 60000);
 
-  return () => window.clearInterval(interval);
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === "visible") {
+      void fetchNotifications();
+    }
+  };
+
+ useEffect(() => {
+  const handleApplicationsUpdated = () => {
+    console.log("Application update detected. Refreshing notifications...");
+    void fetchNotifications();
+  };
+
+  window.addEventListener("applicationsUpdated", handleApplicationsUpdated);
+
+  return () => {
+    window.removeEventListener("applicationsUpdated", handleApplicationsUpdated);
+  };
 }, []);
+
+  window.addEventListener("focus", fetchNotifications);
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    window.clearInterval(interval);
+    window.removeEventListener("focus", fetchNotifications);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
+}, [location.pathname]);
 
 useEffect(() => {
   function handleOutsideClick(event: MouseEvent) {

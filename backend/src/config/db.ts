@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import './env.js';
 
 
 if (!process.env.DATABASE_URL) {

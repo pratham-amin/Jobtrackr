@@ -510,13 +510,13 @@ const handleDownloadDOCX = async () => {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10 dark:bg-gray-950">
       <div className="mx-auto max-w-4xl">
-        <Link
-          to="/ai-assistant"
-          className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-        >
-          ← Back to AI Assistant
-        </Link>
-
+        <div className="space-y-8">
+          <Link
+            to="/ai-assistant"
+            className="inline-block rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+          >
+            ← Back to AI Assistant
+          </Link>
         
           {/* Hero section */}
           <section className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-violet-600 via-indigo-600 to-blue-600 p-8 text-white shadow-xl shadow-indigo-500/10 sm:p-10">
@@ -539,6 +539,7 @@ const handleDownloadDOCX = async () => {
               </p>
             </div>
           </section>
+        </div>
 
 
         <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">

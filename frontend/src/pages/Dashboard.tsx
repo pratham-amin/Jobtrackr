@@ -97,6 +97,26 @@ async function fetchDueFollowUps() {
   }
 }
 
+useEffect(() => {
+  void fetchDueFollowUps();
+
+  const handleApplicationsUpdated = () => {
+    void fetchDueFollowUps();
+  };
+
+  window.addEventListener(
+    "applicationsUpdated",
+    handleApplicationsUpdated
+  );
+
+  return () => {
+    window.removeEventListener(
+      "applicationsUpdated",
+      handleApplicationsUpdated
+    );
+  };
+}, []);
+
 
 async function handleMarkFollowUpSent(id: number) {
   try {

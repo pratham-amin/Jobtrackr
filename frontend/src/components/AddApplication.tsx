@@ -52,6 +52,8 @@ export default function AddApplication({
         throw new Error(data.error || "Unable to add application.");
       }
 
+      window.dispatchEvent(new Event("applicationsUpdated"));
+
       onApplicationAdded();
       onClose();
     } catch (err) {

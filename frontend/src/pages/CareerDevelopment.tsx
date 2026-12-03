@@ -81,7 +81,7 @@ const CareerDevelopment: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 px-6 py-10 dark:bg-gray-950">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-2 flex items-center justify-between py-3">
+        <div className="mb-4 flex items-center justify-between py-3">
           <Link
             to="/ai-assistant"
             className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 "
