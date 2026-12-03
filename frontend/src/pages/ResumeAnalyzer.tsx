@@ -207,7 +207,7 @@ const handleOptimize = async () => {
   }
 
   if (!jobDescription.trim()) {
-    setError("Please enter a job description first.");
+    setMatchError("Please enter a job description first.");
     return;
   }
 
@@ -517,20 +517,29 @@ const handleDownloadDOCX = async () => {
           ← Back to AI Assistant
         </Link>
 
-        <div className="mt-8">
-          <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            AI Career Toolkit
-          </p>
+        
+          {/* Hero section */}
+          <section className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-violet-600 via-indigo-600 to-blue-600 p-8 text-white shadow-xl shadow-indigo-500/10 sm:p-10">
+            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+            <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-purple-400/20 blur-3xl" />
 
-          <h1 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white">
-            AI Resume Analyzer
-          </h1>
+            <div className="relative z-10">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
+                <span>✦</span>
+                AI Powered Career Tool
+              </div>
 
-          <p className="mt-3 text-gray-600 dark:text-gray-400">
-            Upload your resume to identify skill gaps, evaluate its
-            structure and discover opportunities to improve it.
-          </p>
-        </div>
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                AI Resume Analyzer
+              </h1>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-indigo-100 sm:text-base">
+                Analyse your resume, identify skill gaps, evaluate its ATS
+                compatibility, and generate tailored improvements for your target job.
+              </p>
+            </div>
+          </section>
+
 
         <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
           <div className="text-center">

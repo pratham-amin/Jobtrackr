@@ -90,16 +90,29 @@ const CareerDevelopment: React.FC = () => {
           </Link>
         </div>
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-            AI Career Development Planner
-          </h1>
+        
+          {/* Hero section */}
+          <section className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-violet-600 via-indigo-600 to-blue-600 p-8 text-white shadow-xl shadow-indigo-500/10 sm:p-10">
+            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+            <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-purple-400/20 blur-3xl" />
 
-          <p className="mt-2 text-gray-600 dark:text-gray-400">
-            Build a personalised career roadmap and take the next step
-            towards your professional goals.
-          </p>
-        </div>
+            <div className="relative z-10">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
+                <span>✦</span>
+                AI Powered Career Tool
+              </div>
+
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                AI Career Development Planner
+              </h1>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-indigo-100 sm:text-base">
+                Discover your skill gaps, explore career opportunities, and build
+                a personalised roadmap to achieve your professional goals.
+              </p>
+            </div>
+          </section>
+
 
         <form
           onSubmit={handleSubmit}
