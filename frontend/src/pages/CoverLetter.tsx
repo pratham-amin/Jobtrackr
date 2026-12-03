@@ -54,7 +54,7 @@ export default function CoverLetter() {
       }
     }
 
-    loadProfile();
+    void loadProfile();
   }, []);
 
   const navigate = useNavigate();

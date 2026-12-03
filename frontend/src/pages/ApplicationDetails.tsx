@@ -49,7 +49,7 @@ function ApplicationDetails() {
       }
     }
 
-    fetchApplication();
+    void fetchApplication();
   }, [id]);
 
   if (loading) {

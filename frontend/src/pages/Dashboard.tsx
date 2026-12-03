@@ -293,8 +293,8 @@ async function confirmDelete() {
 }, [successMessage]);
 
   useEffect(() => {
-    fetchApplications();
-    fetchDueFollowUps();
+    void fetchApplications();
+    void fetchDueFollowUps();
   }, []);
 
   return (
@@ -531,7 +531,7 @@ async function confirmDelete() {
 
               <button
                 type="button"
-                onClick={fetchApplications}
+                onClick={ fetchApplications}
                 className="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Try Again
@@ -666,8 +666,8 @@ async function confirmDelete() {
       {showAddForm && (
           <AddApplication
             onApplicationAdded={() => {
-              fetchApplications();
-              fetchDueFollowUps();
+             void fetchApplications();
+             void fetchDueFollowUps();
               setSuccessMessage("Application added successfully!");
             }}
             onClose={() => setShowAddForm(false)}

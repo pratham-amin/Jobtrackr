@@ -288,7 +288,7 @@ export default function Home() {
       }
     }
 
-    checkSession();
+    void checkSession();
   }, []);
   return (
     <div className="min-h-screen overflow-hidden bg-white text-slate-800 dark:bg-slate-950 dark:text-white">

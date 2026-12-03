@@ -1071,13 +1071,9 @@ const handleDownloadDOCX = async () => {
                                               : "text-left"
                                           }`
                                         : isContactLine
-                                        ? `mb-2 text-xs leading-5 text-gray-600 ${
-                                            selectedTemplate === "classic"
-                                              ? "text-center"
-                                              : "text-center"
-                                          }`
-                                        : isHeading
-                                        ? `mb-3 mt-6 border-b pb-2 text-sm font-bold uppercase tracking-wider ${
+                                          ? "mb-2 text-xs leading-5 text-gray-600 text-center"
+                                          : isHeading
+                                          ? `mb-3 mt-6 border-b pb-2 text-sm font-bold uppercase tracking-wider ${
                                             selectedTemplate === "modern"
                                               ? "border-blue-200 text-blue-800"
                                               : selectedTemplate === "minimal"

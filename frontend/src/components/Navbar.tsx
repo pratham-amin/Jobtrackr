@@ -115,7 +115,7 @@ useEffect(() => {
             setShowNotifications(nextState);
 
             if (nextState) {
-              fetchNotifications();
+              void fetchNotifications();
             }
           }}
           className="relative rounded-lg border border-white/30 bg-white px-3 py-2 text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"

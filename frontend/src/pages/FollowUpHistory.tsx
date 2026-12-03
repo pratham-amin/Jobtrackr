@@ -52,7 +52,7 @@ export default function FollowUpHistory() {
       }
     };
 
-    fetchHistory();
+    void fetchHistory();
   }, []);
 
   const filteredEmails = emails.filter((email) => {
