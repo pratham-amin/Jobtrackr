@@ -90,7 +90,7 @@ export default function FollowUpAssistant() {
 
     try {
       const response = await fetch(
-        `${API_URL}/follow-up/generate`,
+        `${API_URL}/follow-Up/generate`,
         {
           method: "POST",
           headers: {
