@@ -1,6 +1,6 @@
 
 import mammoth from 'mammoth';
-import { PDFParse } from 'pdf-parse';
+const pdf: (buffer: Buffer) => Promise<{ text: string }> = require('pdf-parse');
 
 export async function extractResumeText(
   file: Express.Multer.File
@@ -8,16 +8,8 @@ export async function extractResumeText(
   let extractedText = '';
 
   if (file.mimetype === 'application/pdf') {
-    const parser = new PDFParse({
-      data: file.buffer,
-    });
-
-    try {
-      const result = await parser.getText();
-      extractedText = result.text;
-    } finally {
-      await parser.destroy();
-    }
+    const result = await pdf(file.buffer);
+    extractedText = result.text;
   } else if (
     file.mimetype ===
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
