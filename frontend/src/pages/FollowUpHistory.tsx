@@ -33,7 +33,7 @@ export default function FollowUpHistory() {
     const fetchHistory = async () => {
       try {
         const response = await fetch(
-          `${API_URL}/follow-up/history`,
+          `${API_URL}/follow-Up/history`,
           { credentials: "include" }
         );
 
