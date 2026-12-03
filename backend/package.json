@@ -4,10 +4,9 @@
   "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc && node -e \"require('fs').copyFileSync('package.json', 'dist/package.json')\"",
-    "start": "node dist/server.js"
-  },
+  "dev": "tsx watch src/server.ts",
+  "start": "node dist/server.js"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
