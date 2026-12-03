@@ -2,13 +2,15 @@
 import type { Response } from 'express';
 import pool from '../config/db.js';
 import type { AuthRequest } from '../types/custom.js';
-import { generateCoverLetter } from '../services/openaiService.js';
+import {
+  generateCoverLetter,
+  generateResumeAnalysis,
+  generateResumeSuggestions,
+  generateFinalResume,
+  generateJobMatch,
+} from '../services/openaiService.js';
 
 import { extractResumeText } from '../services/resumeParser.js';
-import { generateResumeAnalysis } from '../services/openaiService.js';
-import { generateResumeSuggestions } from '../services/openaiService.js';
-import { generateFinalResume } from '../services/openaiService.js';
-import { generateJobMatch } from '../services/openaiService.js';
 
 export async function createCoverLetter(
   req: AuthRequest,
