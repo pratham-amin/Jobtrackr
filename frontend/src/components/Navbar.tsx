@@ -126,14 +126,13 @@ useEffect(() => {
     <nav className="flex items-center justify-between border-b border-blue-700 bg-blue-600 px-6 py-5 dark:border-slate-700 dark:bg-blue-200">
       <a
         href="/"
-        className="text-3xl font-bold text-white no-underline dark:text-slate-900"
+        className=" text-3xl font-bold text-white no-underline dark:text-slate-900 "
       >
         JobTrackr
       </a>
-
       <div
             ref={notificationRef}
-            className="relative flex items-center gap-3"
+            className=" relative flex items-center gap-3  "
           >
         {/* Notification Bell */}
         <button
