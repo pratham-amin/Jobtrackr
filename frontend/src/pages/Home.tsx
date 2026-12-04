@@ -342,7 +342,7 @@ export default function Home() {
             <>
               <Link
                 to="/login"
-                className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex dark:text-slate-900 dark:hover:bg-blue-200 dark:hover:text-slate-900 dark:bg-white"
+                className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-slate-100 dark:bg-white"
               >
                 Log in
               </Link>
