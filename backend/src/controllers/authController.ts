@@ -458,8 +458,6 @@ export async function loginUser(
           : {}),
       });
 
-    res.cookie(COOKIE_NAME, token, cookieOptions);
-
     res.json({
       message: 'Login successful.',
       user: {

@@ -530,7 +530,7 @@ const handleHistoryDownloadPDF = (item: CoverLetterHistoryItem) => {
                       </span>
                     </div>
 
-                    <div className="relative mb-4 inline-block mx-0.5">
+                    <div className="relative mb-8 inline-block mx-0.5">
                       <select
                         value={historyTone}
                         onChange={(e) => setHistoryTone(e.target.value)}
@@ -719,17 +719,25 @@ const handleHistoryDownloadPDF = (item: CoverLetterHistoryItem) => {
                     ))}
 
                    {!history.some((item) => {
-                  const search = historySearch.toLowerCase().trim();
+                        const search = historySearch.toLowerCase().trim();
 
-                  return (
-                    item.job_title.toLowerCase().includes(search) ||
-                    item.company.toLowerCase().includes(search)
-                  );
-                  }) && (
-                  <p className="py-6 text-center text-sm text-gray-500">
-                    No cover letters found matching "{historySearch}".
-                  </p>
-                  )}
+                        const matchesSearch =
+                          item.job_title.toLowerCase().includes(search) ||
+                          item.company.toLowerCase().includes(search);
+
+                        const matchesTone =
+                          historyTone === "all" || item.tone === historyTone;
+
+                        return matchesSearch && matchesTone;
+                      }) && (
+                        <p className="py-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                          {historyTone !== "all" && historySearch.trim()
+                            ? `No cover letters found matching "${historySearch}" with the ${historyTone} tone.`
+                            : historyTone !== "all"
+                            ? `No cover letters found with the ${historyTone} tone.`
+                            : `No cover letters found matching "${historySearch}".`}
+                        </p>
+                      )}
                 </div>
               )}
             </div>

@@ -36,6 +36,7 @@ export default function Navbar() {
   }
 }, [location]);
 
+// Automatic notification refresh
 useEffect(() => {
   void fetchNotifications();
 
@@ -49,7 +50,18 @@ useEffect(() => {
     }
   };
 
- useEffect(() => {
+  window.addEventListener("focus", fetchNotifications);
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    window.clearInterval(interval);
+    window.removeEventListener("focus", fetchNotifications);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
+}, [location.pathname]);
+
+// Refresh when applications are added or updated
+useEffect(() => {
   const handleApplicationsUpdated = () => {
     console.log("Application update detected. Refreshing notifications...");
     void fetchNotifications();
@@ -62,16 +74,7 @@ useEffect(() => {
   };
 }, []);
 
-  window.addEventListener("focus", fetchNotifications);
-  document.addEventListener("visibilitychange", handleVisibilityChange);
-
-  return () => {
-    window.clearInterval(interval);
-    window.removeEventListener("focus", fetchNotifications);
-    document.removeEventListener("visibilitychange", handleVisibilityChange);
-  };
-}, [location.pathname]);
-
+// Close notification dropdown when clicking outside
 useEffect(() => {
   function handleOutsideClick(event: MouseEvent) {
     if (
