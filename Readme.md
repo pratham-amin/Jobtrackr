@@ -1,599 +1,221 @@
-# JobTrackr – AI-Powered Job Application Tracker
+<div align="center">
 
-<p align="center">
-  <strong>Manage your job search. Improve your applications. Build your career with AI.</strong>
-</p>
+# JobTrackr
 
-<p align="center">
-  A full-stack job application management platform with AI-powered career assistance.
-</p>
+### AI-powered job application tracker
 
----
+Track applications, follow-ups and AI-assisted preparation in one dashboard.
 
-## Overview
+[**Live demo**](https://jobtrackr-pratham-s.vercel.app/) · [Report a bug](https://github.com/pratham-amin/Jobtrackr/issues)
 
-JobTrackr is a full-stack web application designed to simplify and organise the job search process.
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS_4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
 
-It provides users with a centralised platform to manage job applications, monitor application progress, improve resumes, generate personalised cover letters, prepare for interviews and communicate with recruiters using AI-powered assistance.
+![JobTrackr Dashboard](screenshots/home.png)
 
-Instead of relying on multiple tools to organise a job search, users can access essential application management and career development features from one dashboard.
+</div>
 
-## Key Features
+## Try it
 
-### 1. Job Application Management
+**Live:** https://jobtrackr-pratham-s.vercel.app/
 
-- Add, edit and delete job applications.
-- Track application statuses such as Applied, Interview and Offer.
-- Store company names, job titles, descriptions, application dates and job links.
-- Search applications by relevant details.
-- Filter applications by status.
-- Sort applications for easier management.
-- View application statistics through an interactive dashboard.
-- Export application data to CSV.
 
-### 2. AI-Powered Career Assistant
+## Why I built this
 
-JobTrackr includes several AI-powered tools to support different stages of the job search.
+A job search means juggling dozens of applications, follow-ups and tailored documents across spreadsheets and browser tabs. JobTrackr brings application tracking and AI-assisted preparation into one place.
 
-| AI Tool | Description |
+## Features
+
+**Application management**
+- Add, edit and delete applications with company, role, description, date and job link
+- Track status (Applied, Interview, Offer and more)
+- Search, filter by status and sort
+- Dashboard with statistics and charts
+- CSV export
+
+**AI career assistant (Google Gemini)**
+
+| Tool | What it does |
 |---|---|
-| AI Cover Letter Generator | Generate personalised cover letters based on the target role and company. |
-| AI Resume Analyzer | Analyse resumes and identify weaknesses and improvement opportunities. |
-| AI Resume Optimizer | Improve resume content using accepted AI suggestions and relevant job descriptions. |
-| AI Career Development Planner | Identify skill gaps and generate personalised career roadmaps. |
-| AI Interview Preparation | Generate interview questions and preparation tips. |
-| AI Follow-up Assistant | Generate professional follow-up emails for applications and interviews. |
+| Cover Letter Generator | Writes a cover letter for a specific role and company |
+| Resume Analyzer | Reviews a resume and scores its match against a job description |
+| Resume Optimizer | Applies accepted suggestions to improve resume content |
+| Career Development Planner | Identifies skill gaps and builds a roadmap |
+| Interview Preparation | Generates practice questions and tips |
+| Follow-up Assistant | Drafts follow-up emails you can edit, copy and send |
 
-### 3. Follow-up Management
+**Follow-up management**
+- Follow-up dates calculated automatically
+- Upcoming reminders and email history with search and filters
 
-- Automatically calculate follow-up dates for job applications.
-- Display upcoming follow-up reminders.
-- Track follow-up email statuses.
-- Generate personalised follow-up emails using AI.
-- Edit and copy generated emails.
-- Send follow-up emails.
-- Maintain follow-up email history.
-- Search and filter previous follow-up emails.
+**Accounts and security**
+- Registration with email OTP verification
+- bcrypt password hashing
+- JWT authentication in HTTP-only cookies
+- Profile editing and password change
 
-### 4. Authentication and Account Management
-
-- User registration and login.
-- Email OTP verification.
-- Secure password hashing.
-- JWT-based authentication.
-- HTTP-only authentication cookies.
-- Profile information management.
-- Password change functionality.
-- Logout functionality.
-
-### 5. User Experience
-
-- Responsive user interface.
-- Dark and light theme support.
-- Notification preferences.
-- Application dashboard with statistics.
-- Interactive navigation and settings.
-- Clear feedback for user actions and errors.
-
----
+**Experience**
+- Responsive layout with dark and light themes
+- Notification preferences
 
 ## Screenshots
 
-The following screenshots demonstrate the main features of JobTrackr.
+<details>
+<summary><b>View all screenshots</b></summary>
 
-### Home
-
-The landing page of JobTrackr, introducing the platform’s key features and AI-powered tools designed to simplify job application tracking and career development.
-
-![JobTrackr Home](screenshots/home.png)
-<br/>
-
-![JobTrackr Home](screenshots/home1.png)
-
-### Dashboard
-
-The central workspace for viewing application statistics, managing job applications and tracking upcoming follow-ups.
-
-![JobTrackr Dashboard](screenshots/dashboard.png)
-<br/>
-
-![JobTrackr Dashboard](screenshots/dashboard1.png)
-
-### AI Career Assistant
-
-Access AI-powered tools for cover letters, resume analysis, career development, interview preparation and recruiter follow-ups.
-
-![JobTrackr AI Career Assistant](screenshots/Ai.png)
-
-### Application Management
-
-Add, update and manage job applications while monitoring their progress.
-
-![JobTrackr Application Management](screenshots/Appman.png)
-
-### Application Details
-
-View individual application information, including company details, job descriptions and application history.
-
-![JobTrackr Application Details](screenshots/detail.png)
-
-### AI Resume Analyzer
-
-Analyse resumes, review job description match scores and identify areas for improvement.
-
-![JobTrackr Resume Analyzer](screenshots/resume.png)
-
-### AI Cover Letter Generator
-
-Generate personalised cover letters for specific companies and job opportunities.
-
-![JobTrackr Cover Letter Generator](screenshots/cover.png)
-
-### Career Development Planner
-
-Explore skill gaps and personalised career development roadmaps.
-
-![JobTrackr Career Development](screenshots/career.png)
-
-### Interview Preparation
-
-Practise interview questions and receive AI-generated preparation guidance.
-
-![JobTrackr Interview Preparation](screenshots/interview.png)
-
-### Follow-up Assistant
-
-Generate, edit and send professional recruiter follow-up emails.
-
-![JobTrackr Follow-up Assistant](screenshots/email.png)
-
-### Profile and Settings
-
-Manage account information, security settings and notification preferences.
-
-![JobTrackr Profile](screenshots/profile.png)
-
----
-
-## Technology Stack
-
-JobTrackr uses a modern full-stack architecture.
-
-### Frontend
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- React Router 7
-- Lucide React
-- Recharts
-- React Testing Library
-- Vitest
-
-### Backend
-
-- Node.js
-- Express.js 5
-- TypeScript
-- PostgreSQL
-- Neon Database
-- JWT
-- bcrypt
-- Cookie Parser
-- Multer
-- Nodemailer
-
-### AI and Integrations
-
-- Google GenAI
-- Gmail SMTP through Nodemailer
-- Resend integration (where configured)
-
-### Development and Testing
-
-- Git and GitHub
-- npm
-- Jest
-- Supertest
-- Babel
-- ESLint
-- Vitest Coverage V8
-
----
-
-## System Architecture
-
-JobTrackr follows a client-server architecture.
-
-```text
-             USER
-               |
-               v
-       REACT FRONTEND
-       React + TypeScript
-          Vite + Tailwind
-               |
-               | HTTP Requests
-               | Authentication Cookies
-               v
-       EXPRESS BACKEND
-       Node.js + TypeScript
-               |
-       +-------+--------+
-       |       |        |
-       v       v        v
-   PostgreSQL  AI API   Email Service
-    (Neon)   (Gemini)  (Nodemailer)
-       |       |        |
-       +-------+--------+
-               |
-               v
-        API RESPONSES
-               |
-               v
-        REACT FRONTEND
-               |
-               v
-          USER INTERFACE
-```
-
-### Architecture Components
-
-| Component | Responsibility |
+| | |
 |---|---|
-| React Frontend | User interface and client-side interactions. |
-| Express Backend | API endpoints, business logic and request handling. |
-| PostgreSQL | Persistent storage for users, applications and follow-up history. |
-| Google GenAI | AI-powered career assistance and content generation. |
-| Email Service | Account verification and follow-up email functionality. |
-| JWT Authentication | User authentication and session management. |
+| **Home**<br>![Home](screenshots/home.png) | **Dashboard**<br>![Dashboard](screenshots/dashboard.png) <br>![Dashboard](screenshots/dashboard1.png) |
+| **AI Career Assistant**<br>![AI Assistant](screenshots/Ai.png) | **Application Management**<br>![Applications](screenshots/Appman.png) |
+| **Application Details**<br>![Details](screenshots/detail.png) | **Resume Analyzer**<br>![Resume Analyzer](screenshots/resume.png) |
+| **Cover Letter Generator**<br>![Cover Letter](screenshots/cover.png) | **Career Development**<br>![Career](screenshots/career.png) |
+| **Interview Preparation**<br>![Interview](screenshots/interview.png) | **Follow-up Assistant**<br>![Follow-up](screenshots/email.png) |
+| **Profile and Settings**<br>![Profile](screenshots/profile.png) | |
 
----
+</details>
 
-## Project Structure
+## Tech stack
 
-```text
-Jobtrackr/
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── test/
-│   │   ├── utils/
-│   │   ├── config/
-│   │   ├── App.tsx
-│   │   └── main.tsx
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── tsconfig.json
-│
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── types/
-│   │   ├── __tests__/
-│   │   └── server.ts
-│   ├── package.json
-│   └── tsconfig.json
-│
-├── screenshots/
-│   ├── dashboard.png
-│   ├── ai-assistant.png
-│   ├── application-management.png
-│   ├── application-details.png
-│   ├── resume-analyzer.png
-│   ├── cover-letter.png
-│   ├── career-development.png
-│   ├── interview-preparation.png
-│   ├── follow-up-assistant.png
-│   └── profile.png
-│
-├── README.md
-└── .gitignore
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, React Router 7, Recharts, Lucide React |
+| Backend | Node.js, Express 5, TypeScript, JWT, bcrypt, Multer, Nodemailer |
+| Database | PostgreSQL (Neon) |
+| AI | Google GenAI (Gemini) |
+| Email | Nodemailer with Gmail SMTP |
+| Testing | Vitest, React Testing Library, Jest, Supertest |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> F[React + TypeScript frontend]
+    F -- "HTTP + HTTP-only cookie" --> B[Express API]
+    B --> D[(PostgreSQL / Neon)]
+    B --> A[Google Gemini API]
+    B --> E[Email service]
 ```
 
-*The structure above is representative. Adjust it if your actual repository uses different filenames or directories.*
+The frontend never talks to the AI service or the database directly. All requests go through the Express API, which keeps API keys and credentials on the server.
 
----
+## Design decisions
 
-## Getting Started
+- **JWT in HTTP-only cookies:** the token isn't readable by JavaScript, which reduces the impact of XSS compared with storing it in localStorage.
+- **PostgreSQL:** applications, follow-ups and users are relational data, so a relational database is a natural fit.
+- **AI calls on the backend:** keeps the Gemini key out of the browser and lets the server validate input and handle errors.
+- **Email OTP at registration:** confirms that users own the address they sign up with.
 
-Follow these instructions to run JobTrackr locally.
+[Edit this section so each point matches your real reasoning.]
+
+## Getting started
 
 ### Prerequisites
-
-Install the following:
-
-- Node.js (compatible with your installed Vite version)
+- Node.js v22.13.1
 - npm
-- Git
-- PostgreSQL database or a Neon PostgreSQL account
-- Google Gemini API key
-- Email SMTP credentials if using email functionality
+- A PostgreSQL database (Neon or local)
+- A Google Gemini API key
+- Gmail SMTP credentials for email features
 
-### 1. Clone the Repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/pratham-amin/Jobtrackr.git
 cd Jobtrackr
 ```
 
-### 2. Backend Installation
-
-Navigate to the backend directory:
+### 2. Backend
 
 ```bash
 cd backend
 npm install
+cp .env.example .env   # then fill in your values
 ```
 
-### 3. Backend Environment Configuration
-
-Create a `.env` file inside the `backend` directory.
-
-Add the environment variables required by your backend configuration.
-
-Example configuration:
+`backend/.env`:
 
 ```env
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 DATABASE_URL=your_postgresql_connection_string
-JWT_SECRET=your_secure_jwt_secret
-GEMINI_API_KEY=your_google_genai_api_key
+JWT_SECRET=your_secure_secret
+GEMINI_API_KEY=your_gemini_api_key
+[ADD YOUR EMAIL VARIABLES HERE]
 ```
 
-Configure any additional email credentials and service keys required by your actual implementation.
-
-**Important:** The variable names above are examples based on the project configuration discussed. Verify them against your backend environment configuration before running the application.
-
-Never commit your actual `.env` file or expose API keys and database credentials.
-
-### 4. Database Configuration
-
-JobTrackr uses PostgreSQL for persistent data storage.
-
-1. Create a PostgreSQL database or Neon database project.
-2. Obtain the database connection string.
-3. Add the connection string to your backend `.env` file.
-4. Configure the required database tables and columns.
-5. Ensure the backend can connect to the database.
-
-Use the database schema and migrations or SQL setup scripts maintained in your repository.
-
-### 5. Start the Backend
-
-From the `backend` directory:
+Set up the database by running `[schema.sql or migration command]`, then start the server:
 
 ```bash
-npm run dev
+npm run dev    # http://localhost:5000
 ```
 
-The backend development server normally runs at:
-
-```text
-http://localhost:5000
-```
-
-### 6. Frontend Installation
-
-Open a separate terminal and navigate to the frontend directory:
+### 3. Frontend
 
 ```bash
 cd frontend
 npm install
+npm run dev    # http://localhost:5173
 ```
 
-Configure the frontend API URL to point to your backend server, using the configuration expected by your frontend code.
 
-### 7. Start the Frontend
+## Production build
 
 ```bash
-npm run dev
+# frontend
+cd frontend && npm run build
+
+# backend
+cd backend && npm run build && npm start
 ```
-
-The frontend development server normally runs at:
-
-```text
-http://localhost:5173
-```
-
-Open the frontend URL in your browser to use JobTrackr.
-
----
-
-## Production Build
-
-### Frontend Build
-
-Navigate to the frontend directory:
-
-```bash
-cd frontend
-npm run build
-```
-
-This runs the TypeScript project build and generates the production frontend assets.
-
-### Backend Build
-
-The backend TypeScript configuration outputs compiled files to the `dist` directory.
-
-Ensure the backend `package.json` contains:
-
-```json
-{
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "test": "jest --runInBand"
-  }
-}
-```
-
-Build the backend:
-
-```bash
-cd backend
-npm run build
-```
-
-Start the production backend:
-
-```bash
-npm start
-```
-
----
 
 ## Testing
 
-JobTrackr includes automated frontend and backend tests to verify application functionality.
-
-### Frontend Testing
-
-The frontend uses Vitest and React Testing Library.
-
-Run all frontend tests:
-
 ```bash
+# frontend
 cd frontend
 npm run test:run
-```
-
-Run tests with coverage:
-
-```bash
 npm run test:coverage
-```
 
-Run ESLint:
-
-```bash
-npm run lint
-```
-
-Build the frontend:
-
-```bash
-npm run build
-```
-
-### Backend Testing
-
-The backend uses Jest for automated testing.
-
-Run the backend test suite:
-
-```bash
+# backend
 cd backend
 npm test
 ```
 
-### Recorded Backend Test Results
+Results from my last run on 5 Dec 2026:
 
-| Metric | Result |
-|---|---:|
-| Test suites passed | 9 |
-| Tests passed | 164 |
-| Failed tests | 0 |
-
-### Recorded Frontend Coverage
-
-| Coverage Metric | Result |
-|---|---:|
-| Statements | 88.17% |
-| Branches | 82.48% |
-| Functions | 83.87% |
-| Lines | 88.59% |
-
-*Coverage figures represent the recorded test run and may change as the project evolves.*
-
----
+| Suite | Result |
+|---|---|
+| Backend | 9 suites, 164 tests passing |
+| Frontend coverage | 88.17% statements, 82.48% branches, 83.87% functions, 88.59% lines |
 
 ## Security
 
-Security is an important consideration in JobTrackr.
+- Passwords hashed with bcrypt
+- JWT authentication in HTTP-only cookies
+- Protected API routes and server-side request validation
+- Secrets loaded from environment variables
+- Resume uploads restricted to supported file types
 
-Implemented security-related features include:
+## Privacy
 
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- HTTP-only authentication cookies.
-- Backend request validation.
-- Protected API routes.
-- Environment-based configuration for sensitive credentials.
-- File upload validation for supported resume formats.
+Uploaded resumes and job descriptions are sent to Google's Gemini API to generate AI output. [State what you store in the database and for how long.] Don't upload documents you wouldn't want processed by a third-party service.
 
-### Security Best Practices
+## Limitations and future improvements
 
-- Never commit `.env` files.
-- Use strong, unique secrets for production.
-- Restrict database access appropriately.
-- Configure secure cookie settings for HTTPS deployments.
-- Keep dependencies updated.
-- Avoid logging passwords, tokens or other sensitive information.
+| Limitation | Planned improvement |
+|---|---|
+| AI output can be inaccurate, so users need to review it. | Add more context to prompts and let users edit results before saving. |
+| AI features depend on the Gemini API (availability, usage limits, cost). | Move AI calls behind a service layer so the provider can be swapped, and cache repeated requests. |
+| Resume analysis accepts PDF and DOCX files up to 5 MB. | Support more formats and make the size limit configurable. |
+| Applications are entered manually. | Add a browser extension to save a job from the page you're viewing. |
+| OTP and follow-up emails depend on one email provider. | Add retries and a fallback provider. |
 
----
-
-## Future Enhancements
-
-Potential future improvements include:
-
-- Advanced job recommendation functionality.
-- More detailed career analytics.
-- Additional resume templates.
-- Enhanced application insights.
-- Further AI-powered career guidance.
-- Expanded automated test coverage.
-- Additional integrations with job platforms.
-
----
-
-## Project Objective
-
-The main objective of JobTrackr is to simplify the job search process by combining job application tracking and AI-powered career preparation into a single platform.
-
-The application aims to help users:
-
-- Stay organised throughout their job search.
-- Monitor application progress.
-- Improve resume quality.
-- Prepare for job interviews.
-- Communicate professionally with recruiters.
-- Plan and develop their careers.
-
----
+**Next features:** calendar integration for interviews and follow-ups, deeper analytics (response rate, time between stages), and job recommendations based on resume content.
 
 ## Author
 
-**Pratham Sathish**
+**Pratham Sathish**, Master of IT student at Deakin University, Melbourne
 
-Full-Stack Web Development Project
-
----
-
-## Acknowledgements
-
-- React and Vite for frontend development.
-- Tailwind CSS for styling.
-- Node.js and Express for backend development.
-- Neon for PostgreSQL database hosting.
-- Google GenAI for AI-powered capabilities.
-- Open-source libraries and tools used throughout development.
-
----
-
-<p align="center">
-  <strong>JobTrackr</strong><br/>
-  Organise your applications. Strengthen your profile. Move forward in your career.
-</p>
+[Portfolio](https://portfolio-pratham-amin.vercel.app/) · [LinkedIn](https://linkedin.com/in/pratham-sathish) · sprathamamin23@gmail.com
