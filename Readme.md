@@ -68,7 +68,7 @@ A job search means juggling dozens of applications, follow-ups and tailored docu
 
 | | |
 |---|---|
-| **Home**<br>![Home](screenshots/home.png) | **Dashboard**<br>![Dashboard](screenshots/dashboard.png) <br>![Dashboard](screenshots/dashboard1.png) |
+| **Home**<br>![Home](screenshots/home.png) | **Dashboard**<br>![Dashboard](screenshots/dashboard.png) <br>!
 | **AI Career Assistant**<br>![AI Assistant](screenshots/Ai.png) | **Application Management**<br>![Applications](screenshots/Appman.png) |
 | **Application Details**<br>![Details](screenshots/detail.png) | **Resume Analyzer**<br>![Resume Analyzer](screenshots/resume.png) |
 | **Cover Letter Generator**<br>![Cover Letter](screenshots/cover.png) | **Career Development**<br>![Career](screenshots/career.png) |
