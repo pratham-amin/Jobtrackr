@@ -108,7 +108,7 @@ The frontend never talks to the AI service or the database directly. All request
 - **AI calls on the backend:** keeps the Gemini key out of the browser and lets the server validate input and handle errors.
 - **Email OTP at registration:** confirms that users own the address they sign up with.
 
-[Edit this section so each point matches your real reasoning.]
+
 
 ## Getting started
 
@@ -142,7 +142,7 @@ FRONTEND_URL=http://localhost:5173
 DATABASE_URL=your_postgresql_connection_string
 JWT_SECRET=your_secure_secret
 GEMINI_API_KEY=your_gemini_api_key
-[ADD YOUR EMAIL VARIABLES HERE]
+
 ```
 
 Set up the database by running `[schema.sql or migration command]`, then start the server:
