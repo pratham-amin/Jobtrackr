@@ -73,7 +73,7 @@ A job search means juggling dozens of applications, follow-ups and tailored docu
 | **Application Details**<br>![Details](screenshots/detail.png) | **Resume Analyzer**<br>![Resume Analyzer](screenshots/resume.png) |
 | **Cover Letter Generator**<br>![Cover Letter](screenshots/cover.png) | **Career Development**<br>![Career](screenshots/career.png) |
 | **Interview Preparation**<br>![Interview](screenshots/interview.png) | **Follow-up Assistant**<br>![Follow-up](screenshots/email.png) |
-| **Profile and Settings**<br>![Profile](screenshots/profile.png) | |
+| **Profile and Settings**<br>![Profile](screenshots/profile.png) | **Login and Register**<br>![Login](screenshots/login.png) |
 
 </details>
 
