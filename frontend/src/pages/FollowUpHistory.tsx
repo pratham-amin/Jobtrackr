@@ -72,10 +72,10 @@ export default function FollowUpHistory() {
       <div className="mx-auto max-w-6xl">
         <div className=" mb-4 flex flex-wrap items-center justify-between gap-4">
             <Link
-              to="/ai-assistant"
+              to="/follow-up-assistant"
               className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
             >
-              ← Back to AI Assistant
+              ← Back to AI Email Assistant
             </Link>
           </div>
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">

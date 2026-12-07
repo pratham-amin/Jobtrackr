@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 import API_URL from '../config/api';
 
@@ -26,6 +27,8 @@ type SampleApplication = {
   status: "Interview" | "Applied" | "Offer";
   statusStyle: string;
 };
+
+
 
 const features: Feature[] = [
   {
@@ -266,6 +269,22 @@ export default function Home() {
    const [user, setUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
 
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+useEffect(() => {
+  function handleEscape(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      setIsMobileMenuOpen(false);
+    }
+  }
+
+  document.addEventListener('keydown', handleEscape);
+
+  return () => {
+    document.removeEventListener('keydown', handleEscape);
+  };
+}, []);
+
   useEffect(() => {
     console.log('Home component session check is running');
     async function checkSession() {
@@ -292,11 +311,13 @@ export default function Home() {
   }, []);
   return (
     <div className="min-h-screen overflow-hidden bg-white text-slate-800 dark:bg-slate-950 dark:text-white">
+      
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/90">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10"
         >
+          {/* Logo */}
           <a href="/" className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
               J
@@ -306,59 +327,201 @@ export default function Home() {
             </span>
           </a>
 
+          {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 md:flex">
-            <Link to="/ai-assistant" className="text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-500">
+            <Link
+              to="/ai-assistant"
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-500"
+            >
               Features
             </Link>
-            <a href="#how-it-works" className="text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-500">
+
+            <a
+              href="#how-it-works"
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-500"
+            >
               How it works
             </a>
           </div>
 
-          
-        <div className="flex items-center gap-3">
-          {checkingSession ? (
-            <span className="text-sm text-slate-500">Loading...</span>
-          ) : user ? (
-            <>
-              <Link
-                to="/dashboard"
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-900 dark:hover:bg-blue-200 dark:hover:text-slate-900 dark:bg-white"
-              >
-                Dashboard
-              </Link>
+          {/* Desktop Authentication Actions */}
+          <div className="hidden items-center gap-3 md:flex">
+            {checkingSession ? (
+              <span className="text-sm text-slate-500">Loading...</span>
+            ) : user ? (
+              <>
+                <Link
+                  to="/dashboard"
+                  className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:bg-white dark:text-slate-900 dark:hover:bg-blue-200"
+                >
+                  Dashboard
+                </Link>
 
-              <Link
-                to="/profile"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-              >
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                Profile
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 sm:inline-flex dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-slate-100 dark:bg-white"
-              >
-                Log in
-              </Link>
+                <Link
+                  to="/profile"
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/20">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                  Profile
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-white"
+                >
+                  Log in
+                </Link>
 
-              <Link
-                to="/register"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
-              >
-                Get started <ArrowIcon />
-              </Link>
-            </>
-          )}
-        </div>
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                >
+                  Get started <ArrowIcon />
+                </Link>
+              </>
+            )}
+          </div>
 
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-white dark:hover:bg-slate-800"
+          >
+            <Menu size={24} />
+          </button>
         </nav>
+
+        {/* Mobile Overlay */}
+        {isMobileMenuOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 z-[70] cursor-default bg-black/50 md:hidden"
+          />
+        )}
+
+        {/* Mobile Sidebar */}
+        <aside
+          aria-label="Mobile navigation"
+          aria-hidden={!isMobileMenuOpen}
+          className={`fixed left-0 top-0 z-[80] flex h-dvh w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-all duration-300 ease-in-out md:hidden dark:bg-slate-900 ${
+            isMobileMenuOpen
+              ? 'visible translate-x-0'
+              : 'invisible -translate-x-full'
+          }`}
+        >
+          {/* Sidebar Header */}
+          <div className="flex items-center justify-between border-b border-slate-200 bg-blue-600 p-5 dark:border-slate-700 dark:bg-blue-200">
+            <div className="flex items-center gap-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/20 text-lg font-bold text-white dark:text-slate-900">
+                J
+              </span>
+              <span className="text-xl font-bold text-white dark:text-slate-900">
+                JobTrackr
+              </span>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Close sidebar"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="rounded-lg p-2 text-white transition hover:bg-white/20 dark:text-slate-900 dark:hover:bg-slate-900/10"
+            >
+              <X size={22} />
+            </button>
+          </div>
+
+          {/* Sidebar Links */}
+          <div className="flex-1 space-y-2 overflow-y-auto p-5">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Navigation
+            </p>
+
+            <Link
+              to="/ai-assistant"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Features
+            </Link>
+
+            <a
+              href="#how-it-works"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              How it works
+            </a>
+
+            <div className="my-4 border-t border-slate-200 dark:border-slate-700" />
+
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              {user ? 'Your Account' : 'Get Started'}
+            </p>
+
+            {checkingSession ? (
+              <p className="px-4 py-3 text-sm text-slate-500">
+                Loading...
+              </p>
+            ) : user ? (
+              <>
+                <Link
+                  to="/dashboard"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Dashboard
+                </Link>
+
+                <Link
+                  to="/profile"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-3 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                  Profile
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  Log in
+                </Link>
+
+                <Link
+                  to="/register"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  Get started <ArrowIcon />
+                </Link>
+              </>
+            )}
+          </div>
+
+          {/* Sidebar Footer */}
+          <div className="border-t border-slate-200 p-5 dark:border-slate-700">
+            <p className="text-center text-xs text-slate-500 dark:text-slate-400">
+              JobTrackr · Manage your career journey
+            </p>
+          </div>
+        </aside>
       </header>
+
 
       <main>
         <section className="relative isolate">
