@@ -2,6 +2,17 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import API_URL from '../config/api';
+
+type Application = {
+  id: number;
+  company: string;
+  role: string;
+  status: string;
+  application_date?: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
 
 type User = {
   id: number;
