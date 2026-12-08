@@ -1,12 +1,8 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useTheme } from "../context/ThemeContext";
-import {
-  Bell,
-  X,
-  Menu,
-} from "lucide-react";
+import { Bell, X, Menu } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import API_URL from "../config/api";
 
@@ -25,13 +21,81 @@ export default function Navbar() {
   const [notificationError, setNotificationError] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+
   const location = useLocation();
   const navigate = useNavigate();
 
   const notificationRef = useRef<HTMLElement>(null);
   const mobileSidebarRef = useRef<HTMLElement>(null);
+  const hasCheckedSession = useRef(false);
 
-  // Scroll to follow-up reminders
+  // Check whether the visitor has an active login session.
+  
+const checkSession = useCallback(async () => {
+  try {
+    const response = await fetch(`${API_URL}/auth/me`, {
+      method: 'GET',
+      credentials: 'include',
+    });
+
+    if (!response.ok) {
+      setIsAuthenticated(false);
+      setNotifications([]);
+      return;
+    }
+
+    const data = await response.json();
+
+    const authenticated = data.authenticated === true;
+
+    setIsAuthenticated(authenticated);
+
+    if (!authenticated) {
+      setNotifications([]);
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('authStatusChanged', {
+        detail: {
+          user: authenticated ? data.user : null,
+        },
+      })
+    );
+  } catch (error) {
+    console.error('Session check failed:', error);
+    setIsAuthenticated(false);
+    setNotifications([]);
+  } finally {
+    setCheckingSession(false);
+  }
+}, []);
+
+
+  // Check session when the route changes.
+  useEffect(() => {
+  if (hasCheckedSession.current) return;
+
+  hasCheckedSession.current = true;
+
+  void checkSession();
+}, [checkSession]);
+
+  // Also respond to login/logout events from other components.
+  useEffect(() => {
+    const handleAuthChanged = () => {
+      void checkSession();
+    };
+
+    window.addEventListener("authChanged", handleAuthChanged);
+
+    return () => {
+      window.removeEventListener("authChanged", handleAuthChanged);
+    };
+  }, [checkSession]);
+
+  // Scroll to follow-up reminders.
   useEffect(() => {
     if (location.hash === "#follow-up-reminders") {
       const timeout = window.setTimeout(() => {
@@ -44,13 +108,13 @@ export default function Navbar() {
     }
   }, [location]);
 
-  // Close mobile menu when navigating
+  // Close menus when navigating.
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setShowNotifications(false);
   }, [location.pathname]);
 
-  // Close sidebar using Escape key
+  // Close sidebar using Escape.
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -66,7 +130,7 @@ export default function Navbar() {
     };
   }, []);
 
-  // Prevent background scrolling while mobile sidebar is open
+  // Prevent background scrolling while the mobile sidebar is open.
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -79,8 +143,55 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
-  // Automatic notification refresh
+  // Fetch notifications only for authenticated users.
+  const fetchNotifications = useCallback(async () => {
+    if (!isAuthenticated || checkingSession) {
+      return;
+    }
+
+    setNotificationsLoading(true);
+    setNotificationError("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/applications/follow-ups/due`,
+        {
+          method: "GET",
+          credentials: "include",
+        }
+      );
+
+      if (response.status === 401) {
+        setIsAuthenticated(false);
+        setNotifications([]);
+        setShowNotifications(false);
+        setNotificationError("");
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Unable to load notifications.");
+      }
+
+      const data: FollowUp[] = await response.json();
+      setNotifications(data);
+    } catch (error) {
+      console.error("Notification error:", error);
+      setNotificationError("Unable to load notifications.");
+    } finally {
+      setNotificationsLoading(false);
+    }
+  }, [isAuthenticated, checkingSession]);
+
+  // Automatic notification refresh for authenticated users only.
   useEffect(() => {
+    if (checkingSession || !isAuthenticated) {
+      setNotifications([]);
+      setNotificationError("");
+      setNotificationsLoading(false);
+      return;
+    }
+
     void fetchNotifications();
 
     const interval = window.setInterval(() => {
@@ -93,23 +204,35 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("focus", fetchNotifications);
+    const handleFocus = () => {
+      void fetchNotifications();
+    };
+
+    window.addEventListener("focus", handleFocus);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       window.clearInterval(interval);
-      window.removeEventListener("focus", fetchNotifications);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
     };
-  }, [location.pathname]);
+  }, [checkingSession, isAuthenticated, fetchNotifications]);
 
-  // Refresh when applications are added or updated
+  // Refresh notifications when applications are added or updated.
   useEffect(() => {
     const handleApplicationsUpdated = () => {
-      void fetchNotifications();
+      if (isAuthenticated && !checkingSession) {
+        void fetchNotifications();
+      }
     };
 
-    window.addEventListener("applicationsUpdated", handleApplicationsUpdated);
+    window.addEventListener(
+      "applicationsUpdated",
+      handleApplicationsUpdated
+    );
 
     return () => {
       window.removeEventListener(
@@ -117,9 +240,9 @@ export default function Navbar() {
         handleApplicationsUpdated
       );
     };
-  }, []);
+  }, [isAuthenticated, checkingSession, fetchNotifications]);
 
-  // Close notification dropdown when clicking outside
+  // Close notification dropdown when clicking outside.
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       const target = event.target as Node;
@@ -142,37 +265,11 @@ export default function Navbar() {
     };
   }, []);
 
-  async function fetchNotifications() {
-    setNotificationsLoading(true);
-    setNotificationError("");
-
-    try {
-      const response = await fetch(
-        `${API_URL}/applications/follow-ups/due`,
-        { credentials: "include" }
-      );
-
-      if (response.status === 401) {
-        setNotifications([]);
-        setNotificationError("Please log in to view notifications.");
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error("Unable to load notifications.");
-      }
-
-      const data: FollowUp[] = await response.json();
-      setNotifications(data);
-    } catch (error) {
-      console.error("Notification error:", error);
-      setNotificationError("Unable to load notifications.");
-    } finally {
-      setNotificationsLoading(false);
-    }
-  }
-
   function handleNotificationClick() {
+    if (!isAuthenticated || checkingSession) {
+      return;
+    }
+
     const nextState = !showNotifications;
     setShowNotifications(nextState);
 
@@ -272,29 +369,31 @@ export default function Navbar() {
 
         {/* Desktop Navbar Controls */}
         <div className="hidden items-center gap-3 md:flex">
-          {/* Notification Bell */}
-          <div className="relative">
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={handleNotificationClick}
-              className="relative rounded-lg border border-white/30 bg-white px-3 py-2 text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
-            >
-              <Bell size={20} />
+          {/* Notification Bell - authenticated users only */}
+          {!checkingSession && isAuthenticated && (
+            <div className="relative">
+              <button
+                type="button"
+                aria-label="Notifications"
+                onClick={handleNotificationClick}
+                className="relative rounded-lg border border-white/30 bg-white px-3 py-2 text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+              >
+                <Bell size={20} />
 
-              {notifications.length > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
-                  {notifications.length}
-                </span>
+                {notifications.length > 0 && (
+                  <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
+                    {notifications.length}
+                  </span>
+                )}
+              </button>
+
+              {showNotifications && (
+                <div className="absolute right-0 top-full z-[60] mt-3 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                  <NotificationContent />
+                </div>
               )}
-            </button>
-
-            {showNotifications && (
-              <div className="absolute right-0 top-full z-[60] mt-3 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
-                <NotificationContent />
-              </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Theme Toggle */}
           <button
@@ -318,7 +417,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Sidebar and Overlay rendered outside Navbar */}
+      {/* Mobile Sidebar and Overlay */}
       {typeof document !== "undefined" &&
         createPortal(
           <>
@@ -366,31 +465,33 @@ export default function Navbar() {
                 </p>
 
                 {/* Mobile Notifications */}
-                <div className="relative">
-                  <button
-                    type="button"
-                    onClick={handleNotificationClick}
-                    className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800"
-                  >
-                    <Bell size={21} />
+                {!checkingSession && isAuthenticated && (
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={handleNotificationClick}
+                      className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800"
+                    >
+                      <Bell size={21} />
 
-                    <span className="flex-1 font-medium">
-                      Notifications
-                    </span>
-
-                    {notifications.length > 0 && (
-                      <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
-                        {notifications.length}
+                      <span className="flex-1 font-medium">
+                        Notifications
                       </span>
-                    )}
-                  </button>
 
-                  {showNotifications && (
-                    <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
-                      <NotificationContent />
-                    </div>
-                  )}
-                </div>
+                      {notifications.length > 0 && (
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-xs font-bold text-white">
+                          {notifications.length}
+                        </span>
+                      )}
+                    </button>
+
+                    {showNotifications && (
+                      <div className="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+                        <NotificationContent />
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* Mobile Theme Toggle */}
                 <button

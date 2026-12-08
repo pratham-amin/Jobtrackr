@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
-import API_URL from '../config/api';
-
 type User = {
   id: number;
   name: string;
@@ -24,91 +22,89 @@ type SampleApplication = {
   color: string;
   role: string;
   date: string;
-  status: "Interview" | "Applied" | "Offer";
+  status: 'Interview' | 'Applied' | 'Offer';
   statusStyle: string;
 };
 
-
-
 const features: Feature[] = [
   {
-    number: "01",
-    icon: "✦",
-    title: "AI Resume Analyzer",
+    number: '01',
+    icon: '✦',
+    title: 'AI Resume Analyzer',
     description:
-      "Analyse your resume against job descriptions, understand your match score, and identify areas that need improvement.",
+      'Analyse your resume against job descriptions, understand your match score, and identify areas that need improvement.',
   },
   {
-    number: "02",
-    icon: "✎",
-    title: "AI Resume Optimizer",
+    number: '02',
+    icon: '✎',
+    title: 'AI Resume Optimizer',
     description:
-      "Improve your resume with tailored suggestions and create a stronger version aligned with your target role.",
+      'Improve your resume with tailored suggestions and create a stronger version aligned with your target role.',
   },
   {
-    number: "03",
-    icon: "⌘",
-    title: "Career Development Planner",
+    number: '03',
+    icon: '⌘',
+    title: 'Career Development Planner',
     description:
-      "Discover skill gaps, identify areas to improve, and build a roadmap towards your career goals.",
+      'Discover skill gaps, identify areas to improve, and build a roadmap towards your career goals.',
   },
   {
-    number: "04",
-    icon: "◎",
-    title: "Interview Preparation",
+    number: '04',
+    icon: '◎',
+    title: 'Interview Preparation',
     description:
-      "Prepare with AI-generated interview questions, practical tips, and interactive mock interviews.",
+      'Prepare with AI-generated interview questions, practical tips, and interactive mock interviews.',
   },
   {
-    number: "05",
-    icon: "▤",
-    title: "AI Cover Letter Generator",
+    number: '05',
+    icon: '▤',
+    title: 'AI Cover Letter Generator',
     description:
       "Generate tailored cover letters that connect your experience and skills with the job you're applying for.",
   },
   {
-    number: "06",
-    icon: "↗",
-    title: "Smart Application Tracking",
+    number: '06',
+    icon: '↗',
+    title: 'Smart Application Tracking',
     description:
-      "Organise applications, monitor progress, manage follow-up reminders, and keep your job search on track.",
+      'Organise applications, monitor progress, manage follow-up reminders, and keep your job search on track.',
   },
   {
-    number: "07",
-    icon: "✉",
-    title: "AI Follow-up Email Assistant",
+    number: '07',
+    icon: '✉',
+    title: 'AI Follow-up Email Assistant',
     description:
-      "Create professional follow-up emails with different tones and keep track of your generated email history.",
+      'Create professional follow-up emails with different tones and keep track of your generated email history.',
   },
 ];
 
 const sampleApplications: SampleApplication[] = [
   {
-    company: "Stripe",
-    initials: "S",
-    color: "bg-indigo-100 text-indigo-700",
-    role: "Frontend Developer",
-    date: "Oct 24, 2026",
-    status: "Interview",
-    statusStyle: "bg-amber-50 text-amber-700 ring-amber-600/20",
+    company: 'Stripe',
+    initials: 'S',
+    color: 'bg-indigo-100 text-indigo-700',
+    role: 'Frontend Developer',
+    date: 'Oct 24, 2026',
+    status: 'Interview',
+    statusStyle: 'bg-amber-50 text-amber-700 ring-amber-600/20',
   },
   {
-    company: "Notion",
-    initials: "N",
-    color: "bg-stone-100 text-stone-700",
-    role: "Software Engineer",
-    date: "Oct 22, 2026",
-    status: "Applied",
-    statusStyle: "bg-blue-50 text-blue-700 ring-blue-600/20",
+    company: 'Notion',
+    initials: 'N',
+    color: 'bg-stone-100 text-stone-700',
+    role: 'Software Engineer',
+    date: 'Oct 22, 2026',
+    status: 'Applied',
+    statusStyle: 'bg-blue-50 text-blue-700 ring-blue-600/20',
   },
   {
-    company: "Figma",
-    initials: "F",
-    color: "bg-rose-100 text-rose-700",
-    role: "UI Engineer",
-    date: "Oct 20, 2026",
-    status: "Offer",
-    statusStyle: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+    company: 'Figma',
+    initials: 'F',
+    color: 'bg-rose-100 text-rose-700',
+    role: 'UI Engineer',
+    date: 'Oct 20, 2026',
+    status: 'Offer',
+    statusStyle: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
   },
 ];
 
@@ -151,9 +147,18 @@ function CheckIcon() {
 }
 
 function DashboardPreview() {
+  const stats = [
+    { label: 'Applications', value: '24', note: 'Total tracked' },
+    { label: 'Interviews', value: '06', note: 'In progress' },
+    { label: 'Offers', value: '02', note: 'Great progress' },
+  ];
+
   return (
     <div className="relative mx-auto w-full max-w-xl">
-      <div className="absolute -inset-4 -z-10 rounded-4xl bg-blue-100/60 blur-3xl dar" />
+      <div
+        aria-hidden="true"
+        className="absolute -inset-4 -z-10 rounded-4xl bg-blue-100/60 blur-3xl"
+      />
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-700 dark:bg-slate-900">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6 dark:border-slate-700">
@@ -161,6 +166,7 @@ function DashboardPreview() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white">
               J
             </div>
+
             <div>
               <p className="mb-0 text-sm font-semibold text-slate-900 dark:text-white">
                 Your workspace
@@ -170,13 +176,14 @@ function DashboardPreview() {
               </p>
             </div>
           </div>
+
           <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
             On track
           </span>
         </div>
 
         <div className="bg-slate-50/70 p-4 sm:p-6 dark:bg-slate-800">
-          <div className="mb-5 flex items-end justify-between">
+          <div className="mb-5 flex items-end justify-between gap-2">
             <div>
               <p className="mb-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                 YOUR JOB SEARCH
@@ -185,30 +192,33 @@ function DashboardPreview() {
                 Application overview
               </h3>
             </div>
-            <span className="text-xs text-slate-500 dark:text-slate-300">Sample data</span>
+
+            <span className="text-xs text-slate-500 dark:text-slate-300">
+              Sample data
+            </span>
           </div>
 
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            {[
-              { label: "Applications", value: "24", note: "Total tracked" },
-              { label: "Interviews", value: "06", note: "In progress" },
-              { label: "Offers", value: "02", note: "Great progress" },
-            ].map((stat) => (
+            {stats.map((stat) => (
               <div
                 key={stat.label}
                 className="rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900"
               >
-                <p className="mb-2 text-xs text-slate-500 dark:text-slate-300">{stat.label}</p>
+                <p className="mb-2 text-xs text-slate-500 dark:text-slate-300">
+                  {stat.label}
+                </p>
                 <p className="mb-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {stat.value}
                 </p>
-                <p className="mb-0 text-[11px] text-slate-500 dark:text-slate-300">{stat.note}</p>
+                <p className="mb-0 text-[11px] text-slate-500 dark:text-slate-300">
+                  {stat.note}
+                </p>
               </div>
             ))}
           </div>
 
           <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
-            <div className="border-b border-slate-100 px-4 py-3">
+            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-700">
               <p className="mb-0 text-sm font-semibold text-slate-900 dark:text-white">
                 Recent applications
               </p>
@@ -226,6 +236,7 @@ function DashboardPreview() {
                     >
                       {application.initials}
                     </div>
+
                     <div className="min-w-0">
                       <p className="mb-0 truncate text-sm font-semibold text-slate-800 dark:text-white">
                         {application.company}
@@ -251,8 +262,8 @@ function DashboardPreview() {
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2.5  dark:border-slate-700 dark:bg-slate-900">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700 ">
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
               <CheckIcon />
             </span>
             <p className="mb-0 text-xs leading-5 text-blue-900 dark:text-blue-300">
@@ -266,66 +277,84 @@ function DashboardPreview() {
 }
 
 export default function Home() {
-   const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-useEffect(() => {
-  function handleEscape(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      setIsMobileMenuOpen(false);
-    }
-  }
-
-  document.addEventListener('keydown', handleEscape);
-
-  return () => {
-    document.removeEventListener('keydown', handleEscape);
-  };
-}, []);
-
+  // Receive authentication status from Navbar.
+  // Home does not make a separate /auth/me request.
   useEffect(() => {
-    console.log('Home component session check is running');
-    async function checkSession() {
-      try {
-        const response = await fetch(`${API_URL}/auth/me`, {
-          credentials: 'include',
-        });
+    const handleAuthStatusChanged = (event: Event) => {
+      const customEvent = event as CustomEvent<{
+        user: User | null;
+      }>;
 
-        if (response.ok) {
-          const data = await response.json();
-          setUser(data.user);
-        } else {
-          setUser(null);
-        }
-      } catch (error) {
-        console.error('Unable to check login session:', error);
-        setUser(null);
-      } finally {
-        setCheckingSession(false);
+      setUser(customEvent.detail?.user ?? null);
+      setCheckingSession(false);
+    };
+
+    window.addEventListener(
+      'authStatusChanged',
+      handleAuthStatusChanged
+    );
+
+    return () => {
+      window.removeEventListener(
+        'authStatusChanged',
+        handleAuthStatusChanged
+      );
+    };
+  }, []);
+
+  // Close the mobile menu with Escape.
+  useEffect(() => {
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
       }
     }
 
-    void checkSession();
+    document.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
+
+  // Prevent background scrolling while the mobile sidebar is open.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const accountDestination = user ? '/dashboard' : '/register';
+
   return (
     <div className="min-h-screen overflow-hidden bg-white text-slate-800 dark:bg-slate-950 dark:text-white">
-      
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/90">
         <nav
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10"
         >
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
               J
             </span>
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Job<span className="text-blue-600">Trackr</span>
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 md:flex">
@@ -347,7 +376,9 @@ useEffect(() => {
           {/* Desktop Authentication Actions */}
           <div className="hidden items-center gap-3 md:flex">
             {checkingSession ? (
-              <span className="text-sm text-slate-500">Loading...</span>
+              <span className="text-sm text-slate-500">
+                Loading...
+              </span>
             ) : user ? (
               <>
                 <Link
@@ -371,7 +402,7 @@ useEffect(() => {
               <>
                 <Link
                   to="/login"
-                  className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-white"
+                  className="rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
                 >
                   Log in
                 </Link>
@@ -391,6 +422,7 @@ useEffect(() => {
             type="button"
             aria-label="Open navigation menu"
             aria-expanded={isMobileMenuOpen}
+            aria-controls="home-mobile-sidebar"
             onClick={() => setIsMobileMenuOpen(true)}
             className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-white dark:hover:bg-slate-800"
           >
@@ -403,16 +435,17 @@ useEffect(() => {
           <button
             type="button"
             aria-label="Close navigation menu"
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={closeMobileMenu}
             className="fixed inset-0 z-[70] cursor-default bg-black/50 md:hidden"
           />
         )}
 
         {/* Mobile Sidebar */}
         <aside
+          id="home-mobile-sidebar"
           aria-label="Mobile navigation"
           aria-hidden={!isMobileMenuOpen}
-          className={`fixed left-0 top-0 z-[80] flex h-dvh w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-all duration-300 ease-in-out md:hidden dark:bg-slate-900 ${
+          className={`fixed left-0 top-0 z-[80] flex h-dvh w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden dark:bg-slate-900 ${
             isMobileMenuOpen
               ? 'visible translate-x-0'
               : 'invisible -translate-x-full'
@@ -432,7 +465,7 @@ useEffect(() => {
             <button
               type="button"
               aria-label="Close sidebar"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="rounded-lg p-2 text-white transition hover:bg-white/20 dark:text-slate-900 dark:hover:bg-slate-900/10"
             >
               <X size={22} />
@@ -447,7 +480,7 @@ useEffect(() => {
 
             <Link
               to="/ai-assistant"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Features
@@ -455,7 +488,7 @@ useEffect(() => {
 
             <a
               href="#how-it-works"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMobileMenu}
               className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               How it works
@@ -475,7 +508,7 @@ useEffect(() => {
               <>
                 <Link
                   to="/dashboard"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Dashboard
@@ -483,7 +516,7 @@ useEffect(() => {
 
                 <Link
                   to="/profile"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="flex items-center gap-3 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
                 >
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
@@ -496,7 +529,7 @@ useEffect(() => {
               <>
                 <Link
                   to="/login"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="flex items-center rounded-xl px-4 py-3 font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   Log in
@@ -504,7 +537,7 @@ useEffect(() => {
 
                 <Link
                   to="/register"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
                 >
                   Get started <ArrowIcon />
@@ -522,10 +555,13 @@ useEffect(() => {
         </aside>
       </header>
 
-
       <main>
+        {/* Hero Section */}
         <section className="relative isolate">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(219,234,254,0.65),transparent_55%)]" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(219,234,254,0.65),transparent_55%)]"
+          />
 
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
             <div className="max-w-2xl">
@@ -548,24 +584,32 @@ useEffect(() => {
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                
                 <Link
-                  to={user ? '/dashboard' : '/register'}
+                  to={accountDestination}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700"
                 >
                   {user ? 'Open your dashboard' : 'Get started for free'}
                   <ArrowIcon />
                 </Link>
 
-                <Link to="/ai-assistant" className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-300">
+                <Link
+                  to="/ai-assistant"
+                  className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
                   Explore features
                 </Link>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-500 dark:text-slate-400">
-                {["Simple to use", "Organised tracking", "Built for your goals"].map((item) => (
+                {[
+                  'Simple to use',
+                  'Organised tracking',
+                  'Built for your goals',
+                ].map((item) => (
                   <span key={item} className="inline-flex items-center gap-2">
-                    <span className="text-emerald-600"><CheckIcon /></span>
+                    <span className="text-emerald-600">
+                      <CheckIcon />
+                    </span>
                     {item}
                   </span>
                 ))}
@@ -576,86 +620,121 @@ useEffect(() => {
           </div>
         </section>
 
-        <section id="features" className="border-t border-slate-100 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900 ">
+        {/* Features Section */}
+        <section
+          id="features"
+          className="border-t border-slate-100 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900"
+        >
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
             <div className="mx-auto mb-12 max-w-2xl text-center">
               <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-blue-600">
-                  Your complete career toolkit
-                </p>
+                Your complete career toolkit
+              </p>
 
-                <h2 className="mb-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-                  Everything you need to move your career forward.
-                </h2>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                Everything you need to move your career forward.
+              </h2>
 
-                <p className="mb-0 text-base leading-7 text-slate-600 dark:text-slate-400">
-                  From building a stronger resume to preparing for interviews,
-                  JobTrackr brings intelligent career tools and application
-                  management together in one workspace.
-                </p>
+              <p className="mb-0 text-base leading-7 text-slate-600 dark:text-slate-400">
+                From building a stronger resume to preparing for interviews,
+                JobTrackr brings intelligent career tools and application
+                management together in one workspace.
+              </p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
-                <article key={feature.number} className="group rounded-2xl border border-slate-200/80 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/4 sm:p-8  dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:shadow-slate-950/20">
+                <article
+                  key={feature.number}
+                  className="group rounded-2xl border border-slate-200/80 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/5 sm:p-8 dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:shadow-slate-950/20"
+                >
                   <div className="mb-7 flex items-center justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl font-medium text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
                       {feature.icon}
                     </div>
-                    <span className="text-sm font-semibold tracking-widest text-slate-300">{feature.number}</span>
+
+                    <span className="text-sm font-semibold tracking-widest text-slate-300">
+                      {feature.number}
+                    </span>
                   </div>
-                  <h3 className="mb-3 text-lg font-bold text-slate-900 dark:text-white">{feature.title}</h3>
-                  <p className="mb-0 text-sm leading-7 text-slate-600 dark:text-slate-400">{feature.description}</p>
+
+                  <h3 className="mb-3 text-lg font-bold text-slate-900 dark:text-white">
+                    {feature.title}
+                  </h3>
+
+                  <p className="mb-0 text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    {feature.description}
+                  </p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="how-it-works" className="bg-white dark:bg-slate-950">
+        {/* How It Works Section */}
+        <section
+          id="how-it-works"
+          className="bg-white dark:bg-slate-950"
+        >
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-20 lg:px-10">
             <div>
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-blue-600 ">Your workflow, simplified</p>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-blue-600">
+                Your workflow, simplified
+              </p>
+
               <h2 className="mb-5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
                 A clearer path from application to offer.
               </h2>
+
               <p className="mb-8 max-w-lg leading-7 text-slate-600 dark:text-slate-400">
                 Every opportunity deserves attention. Keep the details
                 together so you can focus on your next step.
               </p>
+
               <Link
-                    to={user ? "/dashboard" : "/register"}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
-                  >
-                    Start organising your search <ArrowIcon />
-                  </Link>
+                to={accountDestination}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+              >
+                Start organising your search <ArrowIcon />
+              </Link>
             </div>
 
             <div className="space-y-4">
               {[
-                  {
-                    step: "01",
-                    title: "Build a stronger profile",
-                    description:
-                      "Analyse and optimise your resume, identify skill gaps, and generate tailored cover letters with AI.",
-                  },
-                  {
-                    step: "02",
-                    title: "Track every opportunity",
-                    description:
-                      "Manage job applications, monitor progress, organise interviews, and stay on top of follow-up reminders.",
-                  },
-                  {
-                    step: "03",
-                    title: "Prepare for your next move",
-                    description:
-                      "Practise mock interviews, explore career development plans, and create professional follow-up emails.",
-                  },
-                ].map((item) => (
-                <div key={item.step} className="flex gap-4 rounded-2xl border border-slate-200 p-5 transition hover:border-blue-200 hover:bg-blue-50/30 sm:p-6 dark:border-slate-700 dark:hover:border-blue-500 dark:hover:bg-blue-950/20 dark:bg-slate-900">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700">{item.step}</span>
+                {
+                  step: '01',
+                  title: 'Build a stronger profile',
+                  description:
+                    'Analyse and optimise your resume, identify skill gaps, and generate tailored cover letters with AI.',
+                },
+                {
+                  step: '02',
+                  title: 'Track every opportunity',
+                  description:
+                    'Manage job applications, monitor progress, organise interviews, and stay on top of follow-up reminders.',
+                },
+                {
+                  step: '03',
+                  title: 'Prepare for your next move',
+                  description:
+                    'Practise mock interviews, explore career development plans, and create professional follow-up emails.',
+                },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="flex gap-4 rounded-2xl border border-slate-200 p-5 transition hover:border-blue-200 hover:bg-blue-50/30 sm:p-6 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-500 dark:hover:bg-blue-950/20"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700">
+                    {item.step}
+                  </span>
+
                   <div>
-                    <h3 className="mb-1 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                    <p className="mb-0 text-sm leading-6 text-slate-600 dark:text-slate-400">{item.description}</p>
+                    <h3 className="mb-1 text-base font-bold text-slate-900 dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mb-0 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -663,36 +742,48 @@ useEffect(() => {
           </div>
         </section>
 
+        {/* Call To Action */}
         <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-7xl rounded-3xl bg-slate-950 px-6 py-14 text-center sm:px-12 sm:py-16 dark:bg-slate-900">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-blue-300">Take control of your job search</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-blue-300">
+              Take control of your job search
+            </p>
+
             <h2 className="mx-auto mb-4 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Make every opportunity count.
             </h2>
+
             <p className="mx-auto mb-8 max-w-xl leading-7 text-slate-300">
-              Bring your applications together and make your next career move with clarity.
+              Bring your applications together and make your next career move
+              with clarity.
             </p>
+
             <Link
-                to={user ? "/dashboard" : "/register"}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-50 dark:hover:bg-blue-200"
-              >
-                {user ? "Go to Dashboard" : "Get Started"} <ArrowIcon />
-              </Link>
+              to={accountDestination}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-blue-50 dark:hover:bg-blue-200"
+            >
+              {user ? 'Go to Dashboard' : 'Get Started'} <ArrowIcon />
+            </Link>
           </div>
         </section>
       </main>
 
+      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
-          <a href="/" className="flex w-fit items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">J</span>
+          <Link to="/" className="flex w-fit items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
+              J
+            </span>
             <span className="font-bold tracking-tight text-slate-900 dark:text-white">
               Job<span className="text-blue-600">Trackr</span>
             </span>
-          </a>
+          </Link>
+
           <p className="mb-0 text-sm text-slate-500 dark:text-slate-400">
             Stay organised. Keep moving forward.
           </p>
+
           <p className="mb-0 text-sm text-slate-400 dark:text-slate-400">
             © {new Date().getFullYear()} JobTrackr
           </p>

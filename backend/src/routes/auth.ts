@@ -1,3 +1,4 @@
+
 import express, { Router } from 'express';
 
 import {
@@ -5,11 +6,12 @@ import {
   loginUser,
   logoutUser,
   getCurrentUser,
+  checkCurrentSession,
   updateProfile,
   authMiddleware,
   verifyOtp,
   resendOtp,
-  changePassword
+  changePassword,
 } from '../controllers/authController.js';
 
 const router: Router = express.Router();
@@ -17,7 +19,11 @@ const router: Router = express.Router();
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.post('/logout', logoutUser);
-router.get('/me', authMiddleware, getCurrentUser);
+
+// Public session check
+router.get('/me', checkCurrentSession);
+
+// Protected routes remain protected
 router.put('/profile', authMiddleware, updateProfile);
 router.post('/verify-otp', verifyOtp);
 router.post('/resend-otp', resendOtp);

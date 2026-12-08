@@ -765,3 +765,98 @@ export async function changePassword(
     });
   }
 }
+
+
+// Public session check: does not require authMiddleware
+export async function checkCurrentSession(
+  req: Request,
+  res: Response
+): Promise<void> {
+  const token = req.cookies?.[COOKIE_NAME];
+
+  // A visitor without a login cookie is simply unauthenticated.
+  if (!token) {
+    res.status(200).json({
+      authenticated: false,
+      user: null,
+    });
+    return;
+  }
+
+  const secret = process.env.JWT_SECRET;
+
+  if (!secret) {
+    console.error('JWT_SECRET is not configured.');
+
+    res.status(500).json({
+      error: 'Server configuration error.',
+    });
+    return;
+  }
+
+  try {
+    const decoded = jwt.verify(token, secret, {
+      algorithms: ['HS256'],
+      issuer: 'jobtrackr-api',
+      audience: 'jobtrackr-client',
+    }) as JwtPayload | string;
+
+    if (
+      typeof decoded === 'string' ||
+      typeof decoded.id !== 'number'
+    ) {
+      res.status(200).json({
+        authenticated: false,
+        user: null,
+      });
+      return;
+    }
+
+    const result = await pool.query(
+      `SELECT
+        id,
+        name,
+        email,
+        created_at,
+        phone,
+        skills,
+        experience,
+        linkedin_url,
+        portfolio_url
+      FROM users
+      WHERE id = $1`,
+      [decoded.id]
+    );
+
+    if (result.rows.length === 0) {
+      res.status(200).json({
+        authenticated: false,
+        user: null,
+      });
+      return;
+    }
+
+    res.status(200).json({
+      authenticated: true,
+      user: result.rows[0],
+    });
+  } catch (error) {
+    // Invalid or expired cookies mean there is no active session.
+    if (
+      error instanceof jwt.JsonWebTokenError ||
+      error instanceof jwt.TokenExpiredError
+    ) {
+      res.status(200).json({
+        authenticated: false,
+        user: null,
+      });
+      return;
+    }
+
+    console.error('Session check failed:', error);
+
+    res.status(500).json({
+      error: 'Unable to check the current session.',
+    });
+  }
+}
