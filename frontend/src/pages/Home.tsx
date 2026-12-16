@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import API_URL from '../config/api';
@@ -157,12 +157,105 @@ function CheckIcon() {
   );
 }
 
-function DashboardPreview() {
-  const stats = [
-    { label: 'Applications', value: '24', note: 'Total tracked' },
-    { label: 'Interviews', value: '06', note: 'In progress' },
-    { label: 'Offers', value: '02', note: 'Great progress' },
-  ];
+function getStatusStyle(status: string) {
+  switch (status.toLowerCase()) {
+    case 'interview':
+      return 'bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300';
+
+    case 'offer':
+      return 'bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-500/10 dark:text-emerald-300';
+
+    case 'rejected':
+      return 'bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/10 dark:text-rose-300';
+
+    default:
+      return 'bg-blue-50 text-blue-700 ring-blue-600/20 dark:bg-blue-500/10 dark:text-blue-300';
+  }
+}
+
+function getInitials(company: string) {
+  return company.trim().charAt(0).toUpperCase() || '?';
+}
+
+function formatApplicationDate(application: Application) {
+  const dateValue =
+    application.application_date || application.created_at;
+
+  if (!dateValue) return 'Date unavailable';
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) return 'Date unavailable';
+
+  return date.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+type DashboardPreviewProps = {
+  user: User | null;
+  applications: Application[];
+  loading: boolean;
+};
+
+function DashboardPreview({
+  user,
+  applications,
+  loading,
+}: DashboardPreviewProps) {
+  const isLoggedIn = Boolean(user);
+
+  const displayedApplications = isLoggedIn
+    ? [...applications]
+        .sort((a, b) => {
+          const dateA = new Date(
+            a.created_at || a.application_date || 0
+          ).getTime();
+
+          const dateB = new Date(
+            b.created_at || b.application_date || 0
+          ).getTime();
+
+          return dateB - dateA;
+        })
+        .slice(0, 3)
+    : [];
+
+  const interviewCount = applications.filter(
+    (application) =>
+      application.status.toLowerCase() === 'interview'
+  ).length;
+
+  const offerCount = applications.filter(
+    (application) =>
+      application.status.toLowerCase() === 'offer'
+  ).length;
+
+  const stats = isLoggedIn
+    ? [
+        {
+          label: 'Applications',
+          value: applications.length,
+          note: 'Total tracked',
+        },
+        {
+          label: 'Interviews',
+          value: interviewCount,
+          note: 'In progress',
+        },
+        {
+          label: 'Offers',
+          value: offerCount,
+          note: 'Great progress',
+        },
+      ]
+    : [
+        { label: 'Applications', value: 24, note: 'Total tracked' },
+        { label: 'Interviews', value: 6, note: 'In progress' },
+        { label: 'Offers', value: 2, note: 'Great progress' },
+      ];
 
   return (
     <div className="relative mx-auto w-full max-w-xl">
@@ -188,9 +281,15 @@ function DashboardPreview() {
             </div>
           </div>
 
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-            On track
-          </span>
+          {isLoggedIn ? (
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+              Personal data
+            </span>
+          ) : (
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+              Preview
+            </span>
+          )}
         </div>
 
         <div className="bg-slate-50/70 p-4 sm:p-6 dark:bg-slate-800">
@@ -199,13 +298,14 @@ function DashboardPreview() {
               <p className="mb-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                 YOUR JOB SEARCH
               </p>
+
               <h3 className="mb-0 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Application overview
               </h3>
             </div>
 
             <span className="text-xs text-slate-500 dark:text-slate-300">
-              Sample data
+              {isLoggedIn ? 'Your applications' : 'Sample data'}
             </span>
           </div>
 
@@ -218,9 +318,11 @@ function DashboardPreview() {
                 <p className="mb-2 text-xs text-slate-500 dark:text-slate-300">
                   {stat.label}
                 </p>
+
                 <p className="mb-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  {stat.value}
+                  {loading ? '—' : stat.value}
                 </p>
+
                 <p className="mb-0 text-[11px] text-slate-500 dark:text-slate-300">
                   {stat.note}
                 </p>
@@ -229,54 +331,140 @@ function DashboardPreview() {
           </div>
 
           <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
-            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-700">
+            <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-700">
               <p className="mb-0 text-sm font-semibold text-slate-900 dark:text-white">
                 Recent applications
               </p>
-            </div>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-700">
-              {sampleApplications.map((application) => (
-                <div
-                  key={application.company}
-                  className="flex items-center justify-between gap-2 px-4 py-3"
+              {isLoggedIn && (
+                <Link
+                  to="/dashboard"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-700"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${application.color}`}
-                    >
-                      {application.initials}
-                    </div>
-
-                    <div className="min-w-0">
-                      <p className="mb-0 truncate text-sm font-semibold text-slate-800 dark:text-white">
-                        {application.company}
-                      </p>
-                      <p className="mb-0 truncate text-xs text-slate-500 dark:text-slate-400">
-                        {application.role}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <span
-                      className={`rounded-full px-2 py-1 text-[10px] font-semibold ring-1 ring-inset ${application.statusStyle}`}
-                    >
-                      {application.status}
-                    </span>
-                    <span className="hidden text-[10px] text-slate-400 sm:block">
-                      {application.date}
-                    </span>
-                  </div>
-                </div>
-              ))}
+                  View all
+                </Link>
+              )}
             </div>
+
+            {loading ? (
+              <div className="space-y-3 p-4">
+                {[1, 2, 3].map((item) => (
+                  <div
+                    key={item}
+                    className="flex animate-pulse items-center gap-3"
+                  >
+                    <div className="h-9 w-9 rounded-lg bg-slate-200 dark:bg-slate-700" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3 w-28 rounded bg-slate-200 dark:bg-slate-700" />
+                      <div className="h-2 w-20 rounded bg-slate-200 dark:bg-slate-700" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : isLoggedIn ? (
+              displayedApplications.length > 0 ? (
+                <div className="divide-y divide-slate-100 dark:divide-slate-700">
+                  {displayedApplications.map((application) => (
+                    <Link
+                      key={application.id}
+                      to={`/applications/${application.id}`}
+                      className="flex items-center justify-between gap-2 px-4 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+                          {getInitials(application.company)}
+                        </div>
+
+                        <div className="min-w-0">
+                          <p className="mb-0 truncate text-sm font-semibold text-slate-800 dark:text-white">
+                            {application.company}
+                          </p>
+
+                          <p className="mb-0 truncate text-xs text-slate-500 dark:text-slate-400">
+                            {application.role}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 flex-col items-end gap-1.5">
+                        <span
+                          className={`rounded-full px-2 py-1 text-[10px] font-semibold ring-1 ring-inset ${getStatusStyle(application.status)}`}
+                        >
+                          {application.status}
+                        </span>
+
+                        <span className="hidden text-[10px] text-slate-400 sm:block">
+                          {formatApplicationDate(application)}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="px-4 py-8 text-center">
+                  <p className="mb-1 text-sm font-semibold text-slate-800 dark:text-white">
+                    No applications yet
+                  </p>
+
+                  <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">
+                    Add your first job application to see it here.
+                  </p>
+
+                  <Link
+                    to="/dashboard"
+                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                  >
+                    Add application <ArrowIcon />
+                  </Link>
+                </div>
+              )
+            ) : (
+              <div className="divide-y divide-slate-100 dark:divide-slate-700">
+                {sampleApplications.map((application) => (
+                  <div
+                    key={application.company}
+                    className="flex items-center justify-between gap-2 px-4 py-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${application.color}`}
+                      >
+                        {application.initials}
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="mb-0 truncate text-sm font-semibold text-slate-800 dark:text-white">
+                          {application.company}
+                        </p>
+
+                        <p className="mb-0 truncate text-xs text-slate-500 dark:text-slate-400">
+                          {application.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 flex-col items-end gap-1.5">
+                      <span
+                        className={`rounded-full px-2 py-1 text-[10px] font-semibold ring-1 ring-inset ${application.statusStyle}`}
+                      >
+                        {application.status}
+                      </span>
+
+                      <span className="hidden text-[10px] text-slate-400 sm:block">
+                        {application.date}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="mt-4 flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
               <CheckIcon />
             </span>
+
             <p className="mb-0 text-xs leading-5 text-blue-900 dark:text-blue-300">
               One organised workspace for your entire job search.
             </p>
@@ -289,19 +477,66 @@ function DashboardPreview() {
 
 export default function Home() {
   const [user, setUser] = useState<User | null>(null);
+  const [applications, setApplications] = useState<Application[]>([]);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [applicationsLoading, setApplicationsLoading] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const fetchApplications = useCallback(async () => {
+    try {
+      setApplicationsLoading(true);
+
+      const response = await fetch(`${API_URL}/applications`, {
+        method: 'GET',
+        credentials: 'include',
+      });
+
+      if (response.status === 401) {
+        setApplications([]);
+        setUser(null);
+
+        window.dispatchEvent(
+          new CustomEvent('authStatusChanged', {
+            detail: { user: null },
+          })
+        );
+
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error('Unable to load applications.');
+      }
+
+      const data: Application[] = await response.json();
+
+      setApplications(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error('Failed to fetch applications:', error);
+      setApplications([]);
+    } finally {
+      setApplicationsLoading(false);
+    }
+  }, []);
+
   // Receive authentication status from Navbar.
-  // Home does not make a separate /auth/me request.
   useEffect(() => {
     const handleAuthStatusChanged = (event: Event) => {
       const customEvent = event as CustomEvent<{
         user: User | null;
       }>;
 
-      setUser(customEvent.detail?.user ?? null);
+      const authenticatedUser = customEvent.detail?.user ?? null;
+
+      setUser(authenticatedUser);
       setCheckingSession(false);
+
+      if (authenticatedUser) {
+        void fetchApplications();
+      } else {
+        setApplications([]);
+        setApplicationsLoading(false);
+      }
     };
 
     window.addEventListener(
@@ -315,7 +550,28 @@ export default function Home() {
         handleAuthStatusChanged
       );
     };
-  }, []);
+  }, [fetchApplications]);
+
+  // Refresh the workspace when applications are added, edited or deleted.
+  useEffect(() => {
+    const handleApplicationsUpdated = () => {
+      if (user) {
+        void fetchApplications();
+      }
+    };
+
+    window.addEventListener(
+      'applicationsUpdated',
+      handleApplicationsUpdated
+    );
+
+    return () => {
+      window.removeEventListener(
+        'applicationsUpdated',
+        handleApplicationsUpdated
+      );
+    };
+  }, [user, fetchApplications]);
 
   // Close the mobile menu with Escape.
   useEffect(() => {
@@ -357,17 +613,16 @@ export default function Home() {
           aria-label="Main navigation"
           className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10"
         >
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">
               J
             </span>
+
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Job<span className="text-blue-600">Trackr</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden items-center gap-8 md:flex">
             <Link
               to="/ai-assistant"
@@ -384,7 +639,6 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Desktop Authentication Actions */}
           <div className="hidden items-center gap-3 md:flex">
             {checkingSession ? (
               <span className="text-sm text-slate-500">
@@ -428,7 +682,6 @@ export default function Home() {
             )}
           </div>
 
-          {/* Mobile Hamburger */}
           <button
             type="button"
             aria-label="Open navigation menu"
@@ -441,33 +694,31 @@ export default function Home() {
           </button>
         </nav>
 
-        {/* Mobile Overlay */}
         {isMobileMenuOpen && (
           <button
             type="button"
             aria-label="Close navigation menu"
             onClick={closeMobileMenu}
-            className="fixed inset-0 z-[70] cursor-default bg-black/50 md:hidden"
+            className="fixed inset-0 z-70 cursor-default bg-black/50 md:hidden"
           />
         )}
 
-        {/* Mobile Sidebar */}
         <aside
           id="home-mobile-sidebar"
           aria-label="Mobile navigation"
           aria-hidden={!isMobileMenuOpen}
-          className={`fixed left-0 top-0 z-[80] flex h-dvh w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden dark:bg-slate-900 ${
+          className={`fixed left-0 top-0 z-80 flex h-dvh w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
             isMobileMenuOpen
               ? 'visible translate-x-0'
               : 'invisible -translate-x-full'
-          }`}
+          } dark:bg-slate-900`}
         >
-          {/* Sidebar Header */}
           <div className="flex items-center justify-between border-b border-slate-200 bg-blue-600 p-5 dark:border-slate-700 dark:bg-blue-200">
             <div className="flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/20 text-lg font-bold text-white dark:text-slate-900">
                 J
               </span>
+
               <span className="text-xl font-bold text-white dark:text-slate-900">
                 JobTrackr
               </span>
@@ -483,7 +734,6 @@ export default function Home() {
             </button>
           </div>
 
-          {/* Sidebar Links */}
           <div className="flex-1 space-y-2 overflow-y-auto p-5">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
               Navigation
@@ -557,7 +807,6 @@ export default function Home() {
             )}
           </div>
 
-          {/* Sidebar Footer */}
           <div className="border-t border-slate-200 p-5 dark:border-slate-700">
             <p className="text-center text-xs text-slate-500 dark:text-slate-400">
               JobTrackr · Manage your career journey
@@ -567,7 +816,6 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero Section */}
         <section className="relative isolate">
           <div
             aria-hidden="true"
@@ -627,11 +875,14 @@ export default function Home() {
               </div>
             </div>
 
-            <DashboardPreview />
+            <DashboardPreview
+              user={user}
+              applications={applications}
+              loading={applicationsLoading}
+            />
           </div>
         </section>
 
-        {/* Features Section */}
         <section
           id="features"
           className="border-t border-slate-100 bg-slate-50/70 dark:border-slate-700 dark:bg-slate-900"
@@ -682,7 +933,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* How It Works Section */}
         <section
           id="how-it-works"
           className="bg-white dark:bg-slate-950"
@@ -743,6 +993,7 @@ export default function Home() {
                     <h3 className="mb-1 text-base font-bold text-slate-900 dark:text-white">
                       {item.title}
                     </h3>
+
                     <p className="mb-0 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {item.description}
                     </p>
@@ -753,7 +1004,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Call To Action */}
         <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
           <div className="mx-auto max-w-7xl rounded-3xl bg-slate-950 px-6 py-14 text-center sm:px-12 sm:py-16 dark:bg-slate-900">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-blue-300">
@@ -779,13 +1029,13 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
           <Link to="/" className="flex w-fit items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
               J
             </span>
+
             <span className="font-bold tracking-tight text-slate-900 dark:text-white">
               Job<span className="text-blue-600">Trackr</span>
             </span>
